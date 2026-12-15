@@ -5,8 +5,8 @@ Versione: 2026-12-15
 - Parole: 11822
 - Frasi: 17570
 - Mazzi: 19
-- Parole senza traduzione italiana: 11822
-- Frasi senza italiano: 15358
+- Parole senza traduzione italiana: 10832
+- Frasi senza italiano: 14254
 - Frasi con audio: 25
 
 | Mazzo | Parole |

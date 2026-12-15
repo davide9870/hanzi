@@ -30,7 +30,10 @@ Dalla cartella `pipeline/`, con l'ambiente attivo, in quest'ordine:
 | 8 | `python componi.py` | unisce tutto, controlla la coerenza | `public/data/*.json`, `report/riepilogo.md` |
 
 Le traduzioni italiane stanno in `traduzioni/parole_NNN.json` e `traduzioni/frasi_NNN.json`
-(`{"id": "testo"}`) e vengono lette da `componi.py`.
+(`{"id": "testo"}`) e vengono lette da `componi.py`. Per ora sono tradotte le parole HSK 1–3 e
+tutte le loro frasi d'esempio. Dove manca l'italiano, `it` e `it_status` valgono `null` e l'app
+mostra l'inglese (`en`). Valori di `it_status`: `tatoeba` (traduzione umana di Tatoeba),
+`machine` (tradotta da Claude), `edited` (corretta nell'app).
 
 `ids.json` è il registro degli id delle parole: cresce solo per aggiunta, e `componi.py`
 si ferma con un errore se un id già usato sparisce (i progressi di studio dipendono dagli id).
