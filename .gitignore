@@ -1,0 +1,21 @@
+# Dipendenze e build dell'interfaccia
+node_modules/
+dist/
+
+# Build di Rust/Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Fonti pesanti della pipeline (le gestisce pipeline/)
+sources/*.pdf
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS e editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.log
