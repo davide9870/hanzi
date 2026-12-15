@@ -3,3 +3,4 @@ wordfreq==3.1.1     # classifica di frequenza del cinese
 jieba==0.42.1       # divide le frasi cinesi in parole
 pypinyin==0.55.0    # pinyin delle frasi d'esempio
 pytest==9.2.0       # test
+opencc==1.4.2       # converte le frasi Tatoeba da tradizionale a semplificato
