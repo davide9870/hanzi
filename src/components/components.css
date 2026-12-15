@@ -1,0 +1,58 @@
+.tone-mark {
+  display: inline-block;
+  vertical-align: baseline;
+  overflow: visible;
+}
+
+.mizige {
+  position: relative;
+  background: var(--bianco);
+  border: 1px solid var(--linea);
+  flex: none;
+}
+
+.mizige--active {
+  border: 2px solid var(--inchiostro);
+}
+
+.mizige--done {
+  border: 2px solid #9fd0bd;
+}
+
+.mizige__grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mizige__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: var(--inchiostro);
+}
+
+.mizige-word {
+  display: inline-flex;
+}
+
+/* I quadrati attaccati condividono il bordo. */
+.mizige-word .mizige + .mizige {
+  border-left: none;
+}
+
+.pinyin-word {
+  display: inline-flex;
+  gap: 0.35em;
+  align-items: baseline;
+}
+
+.pinyin-syllable {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.12em;
+}
