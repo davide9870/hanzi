@@ -1,0 +1,378 @@
+# Lista HSK 3.0 (revisione 2026)
+
+Parole: 10898
+
+| Livello | Parole nuove |
+|---|---|
+| 1 | 300 |
+| 2 | 197 |
+| 3 | 493 |
+| 4 | 990 |
+| 5 | 1579 |
+| 6 | 1777 |
+| 7–9 | 5562 |
+
+## Senza categoria grammaticale (499)
+
+Non sono nella lista di uranbekanarbaev, oppure lì la categoria è vuota.
+
+不客气、打电话、没关系、你好、下雨、做饭、不好意思、没意思、为什么、有意思、不同、常见、常用、感兴趣、有时候、有一点儿、怎么办、只能、差一点儿、此次、打招呼、开玩笑、零下、能否、十字路口、从不、丰富多彩、各行各业、近年来、亲朋好友、酸甜苦辣、五颜六色、要不然、一路顺风、由此、有害、原有、中华民族、不耐烦、成千上万、大吃一惊、打交道、多才多艺、高新技术、海内外、毫不、毫无、千家万户、人工智能、人山人海、下功夫、一帆风顺、一模一样、衣食住行、至关重要、众所周知、自言自语、爱不释手、挨家挨户、百科全书、半途而废、半信半疑、暴风骤雨、饱经沧桑、包罗万象、悲欢离合、比比皆是、必不可少、变幻莫测、别具匠心、彬彬有礼、冰山一角、冰天雪地、博大精深、不耻下问、不辞而别、不得而知、不假思索、不经意、不可或缺、不可思议、不了了之、不算、不相上下、不言而喻、不厌其烦、不翼而飞、不亦乐乎、不以为然、不由自主、不予、不约而同、不折不扣、不正之风、不知不觉、不知所措、不准、层出不穷、长期以来、称心如意、成家立业、成群结队、吃喝玩乐、持之以恒、愁眉苦脸、出口成章、触目惊心、出人意料、川流不息、垂头丧气、此起彼伏、从容不迫、粗心大意、措手不及、错综复杂、大公无私、大街小巷、大惊小怪、大名鼎鼎、打喷嚏、大同小异、打下手、大有可为、当机立断、当务之急、当之无愧、得不偿失、德才兼备、得天独厚、得心应手、得意扬扬、颠倒黑白、丢三落四、东奔西走、东张西望、独一无二、断章取义、对牛弹琴、对症下药、多年来、耳目一新、耳熟能详、发扬光大、翻来覆去、翻天覆地、沸沸扬扬、废寝忘食、飞禽走兽、风餐露宿、风吹雨打、风和日丽、峰回路转、凤毛麟角、风土人情、风雨无阻、改邪归正、格格不入、各抒己见、根深蒂固、供不应求、古今中外、孤陋寡闻、顾名思义、顾全大局、刮目相看、光明磊落、归根到底、过意不去、骇人听闻、汗马功劳、鹤立鸡群、和平共处、哄堂大笑、后顾之忧、忽冷忽热、胡思乱想、画龙点睛、画蛇添足、化险为夷、焕然一新、欢声笑语、恍然大悟、绘声绘色、或多或少、急功近利、集思广益、记忆犹新、急于求成、急中生智、家喻户晓、见多识广、见利忘义、见仁见智、见义勇为、脚踏实地、交头接耳、皆大欢喜、接二连三、竭尽全力、截然不同、节衣缩食、津津有味、锦上添花、精彩纷呈、精打细算、井底之蛙、敬而远之、惊慌失措、经久不息、精疲力竭、惊天动地、惊心动魄、精益求精、救死扶伤、居安思危、居高不下、聚精会神、举棋不定、举世瞩目、举一反三、举足轻重、开天辟地、侃侃而谈、刻不容缓、可乘之机、可想而知、刻舟求剑、扣人心弦、苦尽甘来、哭笑不得、夸夸其谈、来龙去脉、来之不易、狼吞虎咽、乐此不疲、力不从心、礼尚往来、理所当然、力所能及、理直气壮、恋恋不舍、寥寥无几、灵机一动、乱七八糟、络绎不绝、埋头苦干、眉开眼笑、没完没了、美中不足、梦寐以求、面红耳赤、面面俱到、面目全非、名副其实、莫名其妙、默默无闻、目不转睛、目瞪口呆、目中无人、耐人寻味、难得一见、难能可贵、难以置信、南辕北辙、恼羞成怒、念念不忘、弄虚作假、跑龙套、鹏程万里、碰钉子、萍水相逢、迫不及待、泼冷水、扑面而来、齐心协力、岂有此理、七嘴八舌、恰到好处、恰如其分、千变万化、千方百计、前赴后继、千军万马、千钧一发、前所未有、前无古人、潜移默化、千姿百态、锲而不舍、勤工俭学、琴棋书画、情不自禁、轻而易举、倾家荡产、求同存异、取而代之、全力以赴、全心全意、热泪盈眶、任重道远、日复一日、日新月异、容光焕发、如痴如醉、如愿以偿、三番五次、伤脑筋、社会主义、身不由己、深情厚谊、深入人心、盛气凌人、势不可当、市场经济、时隔、时好时坏、实话实说、实事求是、史无前例、受宠若惊、受益匪浅、守株待兔、束手无策、数一数二、水滴石穿、水落石出、水涨船高、顺理成章、顺其自然、似曾相识、司空见惯、四面八方、思前想后、似是而非、四通八达、肆无忌惮、素不相识、随处可见、随时随地、随心所欲、损人利己、所作所为、讨价还价、滔滔不绝、掏腰包、提心吊胆、天长地久、天经地义、天伦之乐、通货膨胀、同舟共济、头头是道、突如其来、土生土长、脱口而出、脱颖而出、万无一失、亡羊补牢、微不足道、无边无际、无动于衷、无关紧要、五湖四海、五花八门、无话可说、无济于事、无家可归、无价之宝、无精打采、无可厚非、无可奈何、无论如何、物美价廉、无能为力、无所事事、无所作为、无微不至、无忧无虑、喜出望外、喜怒哀乐、喜闻乐见、息息相关、显而易见、鲜为人知、想方设法、相辅相成、相提并论、小菜一碟、小心翼翼、心安理得、新陈代谢、心甘情愿、心急如焚、心灵手巧、心想事成、欣欣向荣、兴高采烈、形影不离、胸有成竹、袖手旁观、雪上加霜、循序渐进、揠苗助长、鸦雀无声、掩耳盗铃、摇摇欲坠、夜以继日、一成不变、一筹莫展、一动不动、一概而论、一干二净、一鼓作气、一技之长、一举两得、一举一动、异口同声、一毛不拔、一目了然、怡然自得、一如既往、以身作则、一声不吭、一事无成、一丝不苟、一塌糊涂、一无所有、一无所知、意想不到、异想天开、一心一意、一言不发、一言一行、抑扬顿挫、依依不舍、一应俱全、一针见血、因地制宜、引经据典、因人而异、引人入胜、引人注目、应有尽有、勇往直前、有的放矢、优胜劣汰、有声有色、有条不紊、犹豫不决、有朝一日、与否、愚公移山、与日俱增、与时俱进、愈演愈烈、与众不同、远近闻名、源源不断、源远流长、原汁原味、约定俗成、运筹帷幄、晕头转向、杂乱无章、再接再厉、在所难免、赞不绝口、斩钉截铁、张灯结彩、朝气蓬勃、朝三暮四、朝夕相处、针锋相对、争分夺秒、争先恐后、纸上谈兵、知识分子、指手画脚、知足常乐、众志成城、重中之重、诸如此类、捉迷藏、资本主义、自力更生、自强不息、自然而然、自始至终、自相矛盾、自以为是、总而言之、走过场、走投无路、走弯路、足不出户、足智多谋、钻空子、罪魁祸首、左顾右盼
+
+## Letture alternative dal sillabo (347)
+
+Accettate anche nell'esercizio, oltre alla lettura principale.
+
+- 不客气: bu4 ke4 qi5 → anche bu2 ke4 qi5
+- 不要: bu4 yao4 → anche bu2 yao4
+- 还: hai2 → anche huan2
+- 好: hao3 → anche hao4
+- 看: kan4 → anche kan1
+- 那边: na4 bian5 → anche na4 bian1
+- 那里: na4 li5 → anche na4 li3
+- 谁: shui2 → anche shei2
+- 学生: xue2 sheng5 → anche xue2 sheng1
+- 一半: yi1 ban4 → anche yi2 ban4
+- 一点儿: yi1 dian3 r5 → anche yi4 dian3 r5
+- 一下: yi1 xia4 → anche yi2 xia4
+- 一些: yi1 xie1 → anche yi4 xie1
+- 只: zhi3 → anche zhi1
+- 啊: a5 → anche a1
+- 不错: bu4 cuo4 → anche bu2 cuo4
+- 长: chang2 → anche zhang3
+- 地: de5 → anche di4
+- 得: de5 → anche de2, dei3
+- 过: guo4 → anche guo5
+- 后面: hou4 mian5 → anche hou4 mian4
+- 回来: hui2 lai5 → anche hui2 lai2
+- 回去: hui2 qu5 → anche hui2 qu4
+- 起来: qi3 lai5 → anche qi3 lai2
+- 头: tou2 → anche tou5
+- 网上: wang3 shang4 → anche wang3 shang5
+- 下来: xia4 lai5 → anche xia4 lai2
+- 一会儿: yi1 hui4 r5 → anche yi2 hui4 r5
+- 一起: yi1 qi3 → anche yi4 qi3
+- 着: zhe5 → anche zhao2
+- 别人: bie2 ren5 → anche bie2 ren2
+- 不但: bu4 dan4 → anche bu2 dan4
+- 不见: bu4 jian4 → anche bu2 jian4
+- 不用: bu4 yong4 → anche bu2 yong4
+- 聪明: cong1 ming5 → anche cong1 ming2
+- 地方: di4 fang5 → anche di4 fang1
+- 干: gan4 → anche gan1
+- 刚刚: gang1 gang5 → anche gang1 gang1
+- 关系: guan1 xi5 → anche guan1 xi4
+- 卡: ka3 → anche qia3
+- 看来: kan4 lai5 → anche kan4 lai2
+- 太阳: tai4 yang5 → anche tai4 yang2
+- 为: wei4 → anche wei2
+- 心里: xin1 li5 → anche xin1 li3
+- 行: xing2 → anche hang2
+- 一般: yi1 ban1 → anche yi4 ban1
+- 一边: yi1 bian1 → anche yi4 bian1
+- 一定: yi1 ding4 → anche yi2 ding4
+- 一共: yi1 gong4 → anche yi2 gong4
+- 一块儿: yi1 kuai4 r5 → anche yi2 kuai4 r5
+- 一样: yi1 yang4 → anche yi2 yang4
+- 一直: yi1 zhi2 → anche yi4 zhi2
+- 照顾: zhao4 gu5 → anche zhao4 gu4
+- 中: zhong1 → anche zhong4
+- 种: zhong3 → anche zhong4
+- 背: bei4 → anche bei1
+- 不必: bu4 bi4 → anche bu2 bi4
+- 不便: bu4 bian4 → anche bu2 bian4
+- 不断: bu4 duan4 → anche bu2 duan4
+- 不够: bu4 gou4 → anche bu2 gou4
+- 不过: bu4 guo4 → anche bu2 guo4
+- 不论: bu4 lun4 → anche bu2 lun4
+- 大夫: da4 fu1 → anche dai4 fu5
+- 待: dai1 → anche dai4
+- 当: dang1 → anche dang4
+- 倒: dao4 → anche dao3
+- 费用: fei4 yong4 → anche fei4 yong5
+- 好处: hao3 chu5 → anche hao3 chu4
+- 坏处: huai4 chu5 → anche huai4 chu4
+- 活泼: huo2 po5 → anche huo2 po1
+- 基本上: ji1 ben3 shang5 → anche ji1 ben3 shang4
+- 价钱: jia4 qian5 → anche jia4 qian2
+- 结果: jie2 guo3 → anche jie1 guo3
+- 空: kong1 → anche kong4
+- 老是: lao3 shi5 → anche lao3 shi4
+- 量: liang4 → anche liang2
+- 留下: liu2 xia4 → anche liu2 xia5
+- 落: luo4 → anche la4
+- 受不了: shou4 bu4 liao3 → anche shou4 bu5 liao3
+- 数: shu3 → anche shu4
+- 熟悉: shu2 xi1 → anche shu2 xi5
+- 说法: shuo1 fa5 → anche shuo1 fa3
+- 态度: tai4 du5 → anche tai4 du4
+- 味道: wei4 dao5 → anche wei4 dao4
+- 一切: yi1 qie4 → anche yi2 qie4
+- 一生: yi1 sheng1 → anche yi4 sheng1
+- 月饼: yue4 bing3 → anche yue4 bing5
+- 早晨: zao3 chen2 → anche zao3 chen5
+- 值得: zhi2 de5 → anche zhi2 de2
+- 重: zhong4 → anche chong2
+- 转: zhuan3 → anche zhuan4
+- 唉: ai1 → anche ai4
+- 不利: bu4 li4 → anche bu2 li4
+- 不幸: bu4 xing4 → anche bu2 xing4
+- 不要紧: bu4 yao4 jin3 → anche bu2 yao4 jin3
+- 冲: chong1 → anche chong4
+- 处: chu4 → anche chu3
+- 传: chuan2 → anche zhuan4
+- 道理: dao4 li5 → anche dao4 li3
+- 队伍: dui4 wu3 → anche dui4 wu5
+- 合同: he2 tong5 → anche he2 tong2
+- 划: hua2 → anche hua4
+- 结: jie2 → anche jie1
+- 进一步: jin4 yi1 bu4 → anche jin4 yi2 bu4
+- 精神: jing1 shen2 → anche jing1 shen5
+- 口袋: kou3 dai4 → anche kou3 dai5
+- 老婆: lao3 po2 → anche lao3 po5
+- 力量: li4 liang5 → anche li4 liang4
+- 逻辑: luo2 ji5 → anche luo2 ji2
+- 买卖: mai3 mai4 → anche mai3 mai5
+- 玫瑰: mei2 gui1 → anche mei2 gui5
+- 扇: shan4 → anche shan1
+- 挑: tiao1 → anche tiao3
+- 调: tiao2 → anche diao4
+- 位置: wei4 zhi5 → anche wei4 zhi4
+- 系: xi4 → anche ji4
+- 下载: xia4 zai3 → anche xia4 zai4
+- 小姐: xiao3 jie5 → anche xiao3 jie3
+- 呀: ya5 → anche ya1
+- 要不是: yao4 bu5 shi4 → anche yao4 bu2 shi4
+- 一次性: yi1 ci4 xing4 → anche yi2 ci4 xing4
+- 一代: yi1 dai4 → anche yi2 dai4
+- 一旦: yi1 dan4 → anche yi2 dan4
+- 一路: yi1 lu4 → anche yi2 lu4
+- 一路顺风: yi1 lu4 shun4 feng1 → anche yi2 lu4 shun4 feng1
+- 一致: yi1 zhi4 → anche yi2 zhi4
+- 炸: zha4 → anche zha2
+- 涨: zhang3 → anche zhang4
+- 挣: zheng1 → anche zheng4
+- 不顾: bu4 gu4 → anche bu2 gu4
+- 不料: bu4 liao4 → anche bu2 liao4
+- 不耐烦: bu4 nai4 fan2 → anche bu2 nai4 fan2
+- 不适: bu4 shi4 → anche bu2 shi4
+- 不至于: bu4 zhi4 yu2 → anche bu2 zhi4 yu2
+- 尺寸: chi3 cun5 → anche chi3 cun4
+- 大吃一惊: da4 chi1 yi1 jing1 → anche da4 chi1 yi4 jing1
+- 大方: da4 fang1 → anche da4 fang5
+- 打交道: da3 jiao1 dao4 → anche da3 jiao1 dao5
+- 倒车: dao4 che1 → anche dao3 che1
+- 倒是: dao4 shi5 → anche dao4 shi4
+- 灯笼: deng1 long2 → anche deng1 long5
+- 地道: di4 dao4 → anche di4 dao5
+- 恶心: e3 xin1 → anche e3 xin5
+- 夫人: fu1 ren5 → anche fu1 ren2
+- 工夫: gong1 fu1 → anche gong1 fu5
+- 好学: hao3 xue2 → anche hao4 xue2
+- 教训: jiao4 xun5 → anche jiao4 xun4
+- 尽: jin4 → anche jin3
+- 卷: juan3 → anche juan4
+- 露: lou4 → anche lu4
+- 率: lü4 → anche shuai4
+- 码头: ma3 tou5 → anche ma3 tou2
+- 漂: piao4 → anche piao1
+- 铺: pu4 → anche pu1
+- 圈: quan1 → anche juan1, juan4
+- 撒: sa3 → anche sa1
+- 散: san4 → anche san3
+- 势力: shi4 li5 → anche shi4 li4
+- 吐: tu3 → anche tu4
+- 外甥: wai4 sheng1 → anche wai4 sheng5
+- 小气: xiao3 qi4 → anche xiao3 qi5
+- 薪水: xin1 shui3 → anche xin1 shui5
+- 学问: xue2 wen4 → anche xue2 wen5
+- 一辈子: yi1 bei4 zi5 → anche yi2 bei4 zi5
+- 益处: yi4 chu5 → anche yi4 chu4
+- 一带: yi1 dai4 → anche yi2 dai4
+- 一道: yi1 dao4 → anche yi2 dao4
+- 一帆风顺: yi1 fan1 feng1 shun4 → anche yi4 fan1 feng1 shun4
+- 一贯: yi1 guan4 → anche yi2 guan4
+- 一口气: yi1 kou3 qi4 → anche yi4 kou3 qi4
+- 一律: yi1 lü4 → anche yi2 lü4
+- 一模一样: yi1 mu2 yi1 yang4 → anche yi4 mu2 yi2 yang4
+- 一身: yi1 shen1 → anche yi4 shen1
+- 一时: yi1 shi2 → anche yi4 shi2
+- 一同: yi1 tong2 → anche yi4 tong2
+- 一系列: yi1 xi4 lie4 → anche yi2 xi4 lie4
+- 一向: yi1 xiang4 → anche yi2 xiang4
+- 一再: yi1 zai4 → anche yi2 zai4
+- 一阵: yi1 zhen4 → anche yi2 zhen4
+- 用处: yong4 chu5 → anche yong4 chu4
+- 折: zhe2 → anche she2
+- 转动: zhuan3 dong4 → anche zhuan4 dong4
+- 挨: ai1 → anche ai2
+- 爱不释手: ai4 bu4 shi4 shou3 → anche ai4 bu2 shi4 shou3
+- 暗地里: an4 di4 li5 → anche an4 di4 li3
+- 巴不得: ba1 bu5 de5 → anche ba1 bu5 de2
+- 摆设: bai3 she4 → anche bai3 she5
+- 奔: ben1 → anche ben4
+- 比试: bi3 shi4 → anche bi3 shi5
+- 标致: biao1 zhi5 → anche biao1 zhi4
+- 标识: biao1 zhi4 → anche biao1 shi2
+- 冰山一角: bing1 shan1 yi1 jiao3 → anche bing1 shan1 yi4 jiao3
+- 不当: bu4 dang4 → anche bu2 dang4
+- 不定: bu4 ding4 → anche bu2 ding4
+- 不动产: bu4 dong4 chan3 → anche bu2 dong4 chan3
+- 不见得: bu4 jian4 de5 → anche bu2 jian4 de2
+- 不愧: bu4 kui4 → anche bu2 kui4
+- 不力: bu4 li4 → anche bu2 li4
+- 不妙: bu4 miao4 → anche bu2 miao4
+- 不慎: bu4 shen4 → anche bu2 shen4
+- 不算: bu4 suan4 → anche bu2 suan4
+- 不下: bu4 xia4 → anche bu2 xia4
+- 不像话: bu4 xiang4 hua4 → anche bu2 xiang4 hua4
+- 不肖: bu4 xiao4 → anche bu2 xiao4
+- 不屑: bu4 xie4 → anche bu2 xie4
+- 不懈: bu4 xie4 → anche bu2 xie4
+- 不亚于: bu4 ya4 yu2 → anche bu2 ya4 yu2
+- 不厌其烦: bu4 yan4 qi2 fan2 → anche bu2 yan4 qi2 fan2
+- 不翼而飞: bu4 yi4 er2 fei1 → anche bu2 yi4 er2 fei1
+- 不亦乐乎: bu4 yi4 le4 hu1 → anche bu2 yi4 le4 hu1
+- 不折不扣: bu4 zhe2 bu4 kou4 → anche bu4 zhe2 bu2 kou4
+- 不正之风: bu4 zheng4 zhi1 feng1 → anche bu2 zheng4 zhi1 feng1
+- 裁缝: cai2 feng2 → anche cai2 feng5
+- 出息: chu1 xi1 → anche chu1 xi5
+- 穿着: chuan1 zhe5 → anche chuan1 zhuo2
+- 幢: chuang2 → anche zhuang4
+- 从容不迫: cong2 rong2 bu4 po4 → anche cong2 rong2 bu2 po4
+- 大大咧咧: da4 da4 lie1 lie1 → anche da4 da5 lie1 lie1
+- 大意: da4 yi4 → anche da4 yi5
+- 担: dan1 → anche dan4
+- 钉: ding1 → anche ding4
+- 动静: dong4 jing4 → anche dong4 jing5
+- 耳目一新: er3 mu4 yi1 xin1 → anche er3 mu4 yi4 xin1
+- 吩咐: fen1 fu5 → anche fen1 fu4
+- 分量: fen1 liang4 → anche fen4 liang4
+- 缝: feng4 → anche feng2
+- 杆: gan1 → anche gan3
+- 格格不入: ge2 ge2 bu4 ru4 → anche ge2 ge2 bu2 ru4
+- 格式: ge2 shi4 → anche ge2 shi5
+- 供不应求: gong1 bu4 ying4 qiu2 → anche gong1 bu2 ying4 qiu2
+- 公道: gong1 dao4 → anche gong1 dao5
+- 恭维: gong1 wei5 → anche gong1 wei2
+- 固执: gu4 zhi2 → anche gu4 zhi5
+- 过意不去: guo4 yi4 bu4 qu4 → anche guo4 yi4 bu2 qu4
+- 憨厚: han1 hou5 → anche han1 hou4
+- 行家: hang2 jia1 → anche hang2 jia5
+- 红火: hong2 huo3 → anche hong2 huo5
+- 焕然一新: huan4 ran2 yi1 xin1 → anche huan4 ran2 yi4 xin1
+- 晃: huang4 → anche huang3
+- 祸害: huo4 hai4 → anche huo4 hai5
+- 脚踏实地: jiao3 ta4 shi2 di4 → anche jiao3 ta1 shi2 di4
+- 街坊: jie1 fang1 → anche jie1 fang5
+- 节气: jie2 qi5 → anche jie2 qi4
+- 居高不下: ju1 gao1 bu4 xia4 → anche ju1 gao1 bu2 xia4
+- 举棋不定: ju3 qi2 bu4 ding4 → anche ju3 qi2 bu2 ding4
+- 倔: jue2 → anche jue4
+- 可不是: ke3 bu5 shi4 → anche ke3 bu2 shi5
+- 口音: kou3 yin5 → anche kou3 yin1
+- 框: kuang1 → anche kuang4
+- 来之不易: lai2 zhi1 bu4 yi4 → anche lai2 zhi1 bu2 yi4
+- 老人家: lao3 ren2 jia1 → anche lao3 ren5 jia5
+- 老字号: lao3 zi4 hao4 → anche lao3 zi4 hao5
+- 累赘: lei2 zhui4 → anche lei2 zhui5
+- 灵机一动: ling2 ji1 yi1 dong4 → anche ling2 ji1 yi2 dong4
+- 闷: men1 → anche men4
+- 门路: men2 lu4 → anche men2 lu5
+- 蒙: meng2 → anche meng1
+- 迷惑: mi2 huo5 → anche mi2 huo4
+- 免不了: mian3 bu4 liao3 → anche mian3 bu5 liao3
+- 棉花: mian2 hua5 → anche mian2 hua1
+- 摸索: mo1 suo5 → anche mo1 suo3
+- 难处: nan2 chu5 → anche nan2 chu4
+- 难得一见: nan2 de2 yi1 jian4 → anche nan2 de2 yi2 jian4
+- 能耐: neng2 nai4 → anche neng2 nai5
+- 念念不忘: nian4 nian4 bu4 wang4 → anche nian4 nian4 bu2 wang4
+- 拧: ning3 → anche ning2
+- 盘算: pan2 suan4 → anche pan2 suan5
+- 篇幅: pian1 fu5 → anche pian1 fu2
+- 蹊跷: qi1 qiao1 → anche qi1 qiao5
+- 千钧一发: qian1 jun1 yi1 fa4 → anche qian1 jun1 yi2 fa4
+- 呛: qiang4 → anche qiang1
+- 勤快: qin2 kuai4 → anche qin2 kuai5
+- 情不自禁: qing2 bu4 zi4 jin1 → anche qing2 bu2 zi4 jin1
+- 拳头: quan2 tou5 → anche quan2 tou2
+- 任性: ren4 xing4 → anche ren2 xing4
+- 日复一日: ri4 fu4 yi1 ri4 → anche ri4 fu4 yi2 ri4
+- 散落: san3 luo4 → anche san4 luo4
+- 试探: shi4 tan4 → anche shi4 tan5
+- 势头: shi4 tou2 → anche shi4 tou5
+- 书记: shu1 ji5 → anche shu1 ji4
+- 疏散: shu1 san3 → anche shu1 san4
+- 算计: suan4 ji5 → anche suan4 ji4
+- 藤蔓: teng2 man4 → anche teng2 wan4
+- 吐槽: tu4 cao2 → anche tu3 cao2
+- 妥当: tuo3 dang5 → anche tuo3 dang4
+- 挖苦: wa1 ku3 → anche wa1 ku5
+- 万无一失: wan4 wu2 yi1 shi1 → anche wan4 wu2 yi4 shi1
+- 温差: wen1 cha1 → anche wen1 cha4
+- 无微不至: wu2 wei1 bu4 zhi4 → anche wu2 wei1 bu2 zhi4
+- 下调: xia4 diao4 → anche xia4 tiao2
+- 小菜一碟: xiao3 cai4 yi1 die2 → anche xiao3 cai4 yi4 die2
+- 泄露: xie4 lu4 → anche xie4 lou4
+- 驯: xun2 → anche xun4
+- 一并: yi1 bing4 → anche yi2 bing4
+- 一成不变: yi1 cheng2 bu4 bian4 → anche yi4 cheng2 bu2 bian4
+- 一筹莫展: yi1 chou2 mo4 zhan3 → anche yi4 chou2 mo4 zhan3
+- 一动不动: yi1 dong4 bu4 dong4 → anche yi2 dong4 bu2 dong4
+- 一度: yi1 du4 → anche yi2 du4
+- 一概: yi1 gai4 → anche yi2 gai4
+- 一概而论: yi1 gai4 er2 lun4 → anche yi2 gai4 er2 lun4
+- 一干二净: yi1 gan1 er4 jing4 → anche yi4 gan1 er4 jing4
+- 一鼓作气: yi1 gu3 zuo4 qi4 → anche yi4 gu3 zuo4 qi4
+- 一晃: yi1 huang3 → anche yi2 huang4
+- 一技之长: yi1 ji4 zhi1 chang2 → anche yi2 ji4 zhi1 chang2
+- 一经: yi1 jing1 → anche yi4 jing1
+- 一举: yi1 ju3 → anche yi4 ju3
+- 一举两得: yi1 ju3 liang3 de2 → anche yi4 ju3 liang3 de2
+- 一举一动: yi1 ju3 yi1 dong4 → anche yi4 ju3 yi2 dong4
+- 一揽子: yi1 lan3 zi5 → anche yi4 lan3 zi5
+- 一连: yi1 lian2 → anche yi4 lian2
+- 一连串: yi1 lian2 chuan4 → anche yi4 lian2 chuan4
+- 一毛不拔: yi1 mao2 bu4 ba2 → anche yi4 mao2 bu4 ba2
+- 一面: yi1 mian4 → anche yi2 mian4
+- 一目了然: yi1 mu4 liao3 ran2 → anche yi2 mu4 liao3 ran2
+- 一旁: yi1 pang2 → anche yi4 pang2
+- 一齐: yi1 qi2 → anche yi4 qi2
+- 一如既往: yi1 ru2 ji4 wang3 → anche yi4 ru2 ji4 wang3
+- 一声不吭: yi1 sheng1 bu4 keng1 → anche yi4 sheng1 bu4 keng1
+- 一事无成: yi1 shi4 wu2 cheng2 → anche yi2 shi4 wu2 cheng2
+- 一手: yi1 shou3 → anche yi4 shou3
+- 一丝不苟: yi1 si1 bu4 gou3 → anche yi4 si1 bu4 gou3
+- 一塌糊涂: yi1 ta1 hu2 tu5 → anche yi4 ta1 hu2 tu2
+- 一体: yi1 ti3 → anche yi4 ti3
+- 一头: yi1 tou2 → anche yi4 tou2
+- 一味: yi1 wei4 → anche yi2 wei4
+- 一无所有: yi1 wu2 suo3 you3 → anche yi4 wu2 suo3 you3
+- 一无所知: yi1 wu2 suo3 zhi1 → anche yi4 wu2 suo3 zhi1
+- 意想不到: yi4 xiang3 bu4 dao4 → anche yi4 xiang3 bu2 dao4
+- 一心: yi1 xin1 → anche yi4 xin1
+- 一心一意: yi1 xin1 yi1 yi4 → anche yi4 xin1 yi2 yi4
+- 一行: yi1 xing2 → anche yi4 xing2
+- 一言不发: yi1 yan2 bu4 fa1 → anche yi4 yan2 bu4 fa1
+- 一言一行: yi1 yan2 yi1 xing2 → anche yi4 yan2 yi4 xing2
+- 一应俱全: yi1 ying1 ju4 quan2 → anche yi4 ying1 ju4 quan2
+- 一早: yi1 zao3 → anche yi4 zao3
+- 一针见血: yi1 zhen1 jian4 xie3 → anche yi4 zhen1 jian4 xie3
+- 应: ying1 → anche ying4
+- 硬朗: ying4 lang3 → anche ying4 lang5
+- 有朝一日: you3 zhao1 yi1 ri4 → anche you3 zhao1 yi2 ri4
+- 源源不断: yuan2 yuan2 bu4 duan4 → anche yuan2 yuan2 bu2 duan4
+- 正当: zheng4 dang1 → anche zheng4 dang4
+- 正经: zheng4 jing1 → anche zheng4 jing5
+- 重重: zhong4 zhong4 → anche chong2 chong2
+- 嘱咐: zhu3 fu5 → anche zhu3 fu4
+- 状元: zhuang4 yuan2 → anche zhuang4 yuan5
+- 琢磨: zhuo2 mo2 → anche zuo2 mo5
+- 祖宗: zu3 zong1 → anche zu3 zong5
+
+## Avvisi
+
+- `嗯` en4: lettura alternativa `ng4` non in CC-CEDICT, ignorata
+- `熟` shu2: lettura alternativa `shou2` non in CC-CEDICT, ignorata
+- `血` xue4: lettura alternativa `xie3` non in CC-CEDICT, ignorata
+- `感恩` gan3 en1: lettura alternativa `ga3 nen1` non in CC-CEDICT, ignorata
