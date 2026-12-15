@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+pipeline/.venv/
+.pytest_cache/
+
+# Fonti scaricate (si rigenerano con pipeline/scarica.py)
+sources/*
+!sources/VERSIONI.json
+!sources/README.md
+
+# File intermedi della pipeline
+build/
+
+# Mac
+.DS_Store
+
+# Node / Tauri (fasi successive)
+node_modules/
+dist/
+src-tauri/target/

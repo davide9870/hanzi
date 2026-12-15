@@ -1,0 +1,85 @@
+{
+  "hsk-bezlant.json": {
+    "url": "https://raw.githubusercontent.com/bezlant/hsk-3-vocabulary/19419bb16954930487a5a41ac8d36ac1ea953ac7/hsk-3.0-vocabulary.json",
+    "nome": "bezlant/hsk-3-vocabulary (HSK 3.0, revisione 2026)",
+    "licenza": "CC BY-SA 4.0",
+    "versione": "19419bb16954930487a5a41ac8d36ac1ea953ac7",
+    "scaricato": "2026-12-15",
+    "byte": 1892784,
+    "sha256": "f7e989f248e479fb5db902727c04adbd499b15927c4d1a12e6ced2b192681cb9"
+  },
+  "hsk-uranbek.json": {
+    "url": "https://raw.githubusercontent.com/uranbekanarbaev/hsk-3.0-vocabulary-dataset/6859875bf3ba3b7209dee3b23171f893f7493776/data/hsk-3.0-all.json",
+    "nome": "uranbekanarbaev/hsk-3.0-vocabulary-dataset (solo categoria grammaticale)",
+    "licenza": "contenuto del sillabo ufficiale CLEC; lavoro del repository CC BY 4.0",
+    "versione": "6859875bf3ba3b7209dee3b23171f893f7493776",
+    "scaricato": "2026-12-15",
+    "byte": 2427369,
+    "sha256": "e44b03ec986bc28d5dcb10b11452b3df39b78cfc2d21120e1b9657e7f2ad8820"
+  },
+  "cedict.txt.gz": {
+    "url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+    "nome": "CC-CEDICT",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "2026-12-15",
+    "byte": 3991415,
+    "sha256": "820c3572af885355920c52600a320750a3d5cd90c4c4e786ec8eb5c38ad8fe6f"
+  },
+  "tatoeba-cmn.tsv.bz2": {
+    "url": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn_sentences_detailed.tsv.bz2",
+    "nome": "Tatoeba, frasi in cinese",
+    "licenza": "CC BY 2.0 FR",
+    "scaricato": "2026-12-15",
+    "byte": 1728505,
+    "sha256": "aa78ac9fe4686e3a2b366251d5d1d4a84caa0b05b3a8a96aa4d833893b6171ed"
+  },
+  "tatoeba-ita.tsv.bz2": {
+    "url": "https://downloads.tatoeba.org/exports/per_language/ita/ita_sentences_detailed.tsv.bz2",
+    "nome": "Tatoeba, frasi in italiano",
+    "licenza": "CC BY 2.0 FR",
+    "scaricato": "2026-12-15",
+    "byte": 15066362,
+    "sha256": "e6f9c13c371f93b06343b57ef53ac7932a80c174106180e5a17b00ff3284b1b2"
+  },
+  "tatoeba-eng.tsv.bz2": {
+    "url": "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences_detailed.tsv.bz2",
+    "nome": "Tatoeba, frasi in inglese",
+    "licenza": "CC BY 2.0 FR",
+    "scaricato": "2026-12-15",
+    "byte": 35046045,
+    "sha256": "e6e5569bfd078aed816ad7670333e4241b59373014a39783a347d232e7b4d7f3"
+  },
+  "tatoeba-cmn-ita.tsv.bz2": {
+    "url": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn-ita_links.tsv.bz2",
+    "nome": "Tatoeba, collegamenti cinese-italiano",
+    "licenza": "CC BY 2.0 FR",
+    "scaricato": "2026-12-15",
+    "byte": 28123,
+    "sha256": "e2f1b73dde2096b918d4b2c0274554c70d4c7143645abe64df9f8699727cc2ef"
+  },
+  "tatoeba-cmn-eng.tsv.bz2": {
+    "url": "https://downloads.tatoeba.org/exports/per_language/cmn/cmn-eng_links.tsv.bz2",
+    "nome": "Tatoeba, collegamenti cinese-inglese",
+    "licenza": "CC BY 2.0 FR",
+    "scaricato": "2026-12-15",
+    "byte": 482298,
+    "sha256": "c8be84d99f774558a63abd2199cc1aee036ce53376f4b99cfec26d213a81c60f"
+  },
+  "tatoeba-audio.tar.bz2": {
+    "url": "https://downloads.tatoeba.org/exports/sentences_with_audio.tar.bz2",
+    "nome": "Tatoeba, elenco delle frasi con audio (autore e licenza)",
+    "licenza": "licenza indicata per ogni registrazione",
+    "scaricato": "2026-12-15",
+    "byte": 6385335,
+    "sha256": "64e5201287bdf4a5a5464300b398d5f16f2da3e7d54d021245832f6a0d929347"
+  },
+  "hanzi-writer-data.tgz": {
+    "url": "https://registry.npmjs.org/hanzi-writer-data/-/hanzi-writer-data-2.0.1.tgz",
+    "nome": "hanzi-writer-data 2.0.1 (numero di tratti)",
+    "licenza": "Arphic Public License",
+    "versione": "2.0.1",
+    "scaricato": "2026-12-15",
+    "byte": 13484680,
+    "sha256": "72baf3d82b114e60d6e40ea05f24d2262a05cd39d544e2f322ba2fceb7beff15"
+  }
+}
