@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Testo mostrato da macOS la prima volta che l'app chiede il microfono. -->
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Hanzi usa il microfono per ascoltare la tua pronuncia e controllare i toni. La registrazione resta sul tuo Mac.</string>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>it</string>
+</dict>
+</plist>
