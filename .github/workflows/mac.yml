@@ -36,7 +36,9 @@ jobs:
   build:
     name: Hanzi.app e .dmg
     needs: test
-    runs-on: macos-latest
+    # I Mac con processore Apple di GitHub sono spesso tutti occupati: uso un Mac
+    # Intel, che compila lo stesso l'app universale (Apple + Intel).
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
 
