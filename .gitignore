@@ -6,13 +6,18 @@ dist/
 src-tauri/target/
 src-tauri/gen/schemas/
 
-# Fonti pesanti della pipeline (le gestisce pipeline/)
-sources/*.pdf
-
 # Python
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Fonti scaricate dalla pipeline (si rigenerano con pipeline/scarica.py)
+sources/*
+!sources/VERSIONI.json
+
+# File intermedi della pipeline
+build/
 
 # macOS e editor
 .DS_Store

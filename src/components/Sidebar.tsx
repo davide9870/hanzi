@@ -1,14 +1,24 @@
 /** Barra laterale delle schermate di navigazione. */
 import { platform } from "../platform";
 
-const ITEMS = [
+export type Section = "studia" | "mazzi" | "statistiche" | "dati" | "anteprima";
+
+const ITEMS: { id: Section; label: string }[] = [
   { id: "studia", label: "Studia" },
   { id: "mazzi", label: "Mazzi" },
   { id: "statistiche", label: "Statistiche" },
   { id: "dati", label: "Dati e sincronizzazione" },
-] as const;
+];
 
-export function Sidebar({ active }: { active: string }) {
+interface SidebarProps {
+  active: Section;
+  onNavigate: (s: Section) => void;
+  /** Numero di ripassi da fare, in rosso accanto a "Studia". */
+  due?: number;
+}
+
+export function Sidebar({ active, onNavigate, due = 0 }: SidebarProps) {
+  const items = import.meta.env.DEV ? [...ITEMS, { id: "anteprima" as const, label: "Anteprima componenti" }] : ITEMS;
   return (
     <nav class="sidebar" aria-label="Sezioni">
       <div class="brand">
@@ -18,14 +28,19 @@ export function Sidebar({ active }: { active: string }) {
         <span class="brand__name">Hanzi</span>
       </div>
       <ul class="sidebar__items">
-        {ITEMS.map((item) => (
+        {items.map((item) => (
           <li key={item.id}>
-            <span class={`sidebar__item ${item.id === active ? "is-active" : ""} is-disabled`}>{item.label}</span>
+            <button
+              type="button"
+              class={`sidebar__item ${item.id === active ? "is-active" : ""}`}
+              aria-current={item.id === active ? "page" : undefined}
+              onClick={() => onNavigate(item.id)}
+            >
+              <span>{item.label}</span>
+              {item.id === "studia" && due > 0 && <span class="sidebar__count num">{due}</span>}
+            </button>
           </li>
         ))}
-        <li>
-          <span class={`sidebar__item ${active === "anteprima" ? "is-active" : ""}`}>Anteprima componenti</span>
-        </li>
       </ul>
       <div class="sidebar__footer nota">
         <span class="dot" aria-hidden="true" /> {platform.kind === "tauri" ? "App per Mac" : "Nel browser"}

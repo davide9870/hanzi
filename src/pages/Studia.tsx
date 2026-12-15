@@ -1,0 +1,160 @@
+/** Schermata Studia: coda di oggi, scelta dell'esercizio, tabelle dei mazzi. */
+import type { Dataset } from "../data/types";
+import { estimateMinutes, NEW_PER_DAY, sessionQueue, type DeckRow, type Plan } from "../lib/queue";
+import { store } from "../store";
+
+interface StudiaProps {
+  data: Dataset;
+  plan: Plan;
+  onStart: () => void;
+}
+
+function pct(r: DeckRow) {
+  return r.total ? Math.round((r.started / r.total) * 100) : 0;
+}
+
+function n(v: number) {
+  return v.toLocaleString("it-IT");
+}
+
+function Cell({ v, cls }: { v: number; cls?: string }) {
+  return <span class={`num ${v === 0 ? "zero" : cls ?? ""}`}>{n(v)}</span>;
+}
+
+function HskTable({ rows }: { rows: DeckRow[] }) {
+  return (
+    <table class="tabella">
+      <thead>
+        <tr>
+          <th>Livello</th>
+          <th class="r">Parole</th>
+          <th class="r">Ripassi</th>
+          <th class="r">Nuove</th>
+          <th colSpan={2}>Imparate</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.deck.id}>
+            <th scope="row">{r.deck.name}</th>
+            <td class="r num">{n(r.total)}</td>
+            <td class="r">
+              <Cell v={r.due} cls="rosso" />
+            </td>
+            <td class="r">
+              <Cell v={r.newToday} cls="blu" />
+            </td>
+            <td class="barra-cella">
+              <div class="barra" role="img" aria-label={`${pct(r)}% imparate`}>
+                <div style={{ width: `${pct(r)}%` }} />
+              </div>
+            </td>
+            <td class="r num pct">{pct(r)}%</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function FreqTable({ rows }: { rows: DeckRow[] }) {
+  return (
+    <table class="tabella">
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.deck.id}>
+            <th scope="row">{r.deck.name}</th>
+            <td class="r">
+              <Cell v={r.due} cls="rosso" />
+            </td>
+            <td class="r num pct">{pct(r)}%</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+export function Studia({ data, plan, onStart }: StudiaProps) {
+  const queue = sessionQueue(plan);
+  const hsk = plan.rows.filter((r) => r.deck.kind === "hsk");
+  const freq = plan.rows.filter((r) => r.deck.kind === "freq");
+  const cards = store.all();
+  const toneErrors = cards.filter((c) => c.toneErrors > 0).length;
+  const forgotten = cards.filter((c) => c.lapses >= 2).length;
+  const preview = queue.slice(0, 7).map((id) => data.words.get(id)!);
+  const dueNow = plan.dueIds.length;
+  const newNow = plan.newIds.length;
+
+  return (
+    <div class="page">
+      <h1>
+        {queue.length === 0
+          ? "Per oggi hai finito"
+          : `Oggi hai ${dueNow} ${dueNow === 1 ? "ripasso" : "ripassi"} e ${newNow} ${newNow === 1 ? "parola nuova" : "parole nuove"}`}
+      </h1>
+
+      <section class="coda" aria-label="Coda di oggi">
+        <div class="coda__parole" lang="zh-CN">
+          {preview.map((w, i) => (
+            <span key={w.id} class={`hanzi coda__parola ${i === 0 ? "prima" : ""}`}>
+              {w.simp}
+            </span>
+          ))}
+          {queue.length > preview.length && <span class="coda__altre">…</span>}
+        </div>
+        {queue.length > 0 && <span class="nota coda__tempo">circa {estimateMinutes(queue.length)} minuti</span>}
+      </section>
+
+      <div class="esercizi" role="group" aria-label="Esercizio">
+        <button type="button" class="primario esercizio" disabled={queue.length === 0} onClick={onStart}>
+          <strong>Riconosci il pinyin</strong>
+          <span>carattere, poi suono</span>
+        </button>
+        <button type="button" class="esercizio" disabled title="In arrivo">
+          <strong>Scrivi il carattere</strong>
+          <span>suono, carattere</span>
+        </button>
+        <button type="button" class="esercizio" disabled title="In arrivo">
+          <strong>Alterna</strong>
+        </button>
+      </div>
+
+      <div class="colonne">
+        <section>
+          <h2 class="titolo-riga">
+            HSK 3.0 <span class="nota">lista 2026, parole nuove per livello</span>
+          </h2>
+          <HskTable rows={hsk} />
+          <p class="nota piccola">
+            HSK 7, 8 e 9 sono un&apos;unica lista ufficiale, divisa qui in tre parti per frequenza. Al giorno entrano al
+            massimo {NEW_PER_DAY} parole nuove.
+          </p>
+        </section>
+        <section>
+          <h2 class="titolo-riga">
+            Per frequenza <span class="nota">{n(freq.reduce((s, r) => s + r.total, 0))} parole</span>
+          </h2>
+          <FreqTable rows={freq} />
+          <h2>Da rinforzare</h2>
+          <table class="tabella">
+            <tbody>
+              <tr>
+                <th scope="row">Toni sbagliati di recente</th>
+                <td class="r">
+                  <Cell v={toneErrors} cls="rosso" />
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Parole che dimentichi spesso</th>
+                <td class="r">
+                  <Cell v={forgotten} cls="rosso" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  );
+}
