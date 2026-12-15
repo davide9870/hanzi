@@ -26,4 +26,10 @@ export interface Platform {
 
   /** Chiede il microfono (il permesso viene chiesto solo qui, al primo uso). */
   requestMicrophone(): Promise<MediaStream>;
+
+  /** Legge ad alta voce un testo cinese con la voce di sistema. `rate` 1 = normale, 0.6 = lento. */
+  speak(text: string, rate?: number): Promise<void>;
+
+  /** Vero se la piattaforma ha una voce di sistema. */
+  readonly canSpeak: boolean;
 }

@@ -1,8 +1,13 @@
 /** Implementazione per il browser: serve durante lo sviluppo (npm run dev). */
+import { speakChinese, speechAvailable } from "./speech";
 import type { Platform } from "./types";
 
 export const webPlatform: Platform = {
   kind: "web",
+  speak: speakChinese,
+  get canSpeak() {
+    return speechAvailable();
+  },
 
   async saveTextFile(suggestedName, contents) {
     // Nel browser non si sceglie la cartella: il file va nei Download.

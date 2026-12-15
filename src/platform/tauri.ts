@@ -2,10 +2,15 @@
  * Implementazione per l'app Tauri (Mac, e più avanti Android).
  * I plugin si caricano solo qui, così il browser non li scarica mai.
  */
+import { speakChinese, speechAvailable } from "./speech";
 import type { Platform } from "./types";
 
 export const tauriPlatform: Platform = {
   kind: "tauri",
+  speak: speakChinese,
+  get canSpeak() {
+    return speechAvailable();
+  },
 
   async saveTextFile(suggestedName, contents) {
     const { save } = await import("@tauri-apps/plugin-dialog");
