@@ -1,0 +1,77 @@
+# Compila Hanzi.app e il .dmg per Mac sui server di GitHub,
+# così non serve installare Xcode e Rust sul proprio computer.
+#
+# Parte a ogni push che tocca l'app (non la pipeline dei dati) e si può
+# lanciare a mano da GitHub: Actions › Mac › Run workflow.
+# Il risultato si scarica dalla pagina dell'esecuzione, sotto "Artifacts".
+name: Mac
+
+on:
+  push:
+    paths-ignore:
+      - "pipeline/**"
+      - "sources/**"
+      - "**.md"
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test dell'interfaccia
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  build:
+    name: Hanzi.app e .dmg
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      # Rust per Mac con processore Apple (aarch64) e Intel (x86_64):
+      # l'app "universal" funziona su entrambi.
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      # Tiene da parte le librerie Rust già compilate: le volte successive è più veloce.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      - name: Compila
+        run: npx tauri build --target universal-apple-darwin
+
+      - name: Prepara i file da scaricare
+        run: |
+          BUNDLE=src-tauri/target/universal-apple-darwin/release/bundle
+          mkdir -p out
+          cp "$BUNDLE"/dmg/*.dmg out/
+          # ditto conserva i permessi e la firma dell'app dentro lo zip.
+          ditto -c -k --keepParent "$BUNDLE/macos/Hanzi.app" out/Hanzi.app.zip
+          ls -lh out
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Hanzi-mac
+          path: out/*
+          retention-days: 30

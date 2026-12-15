@@ -1,21 +1,26 @@
+# Dipendenze e build dell'interfaccia
+node_modules/
+dist/
+
+# Build di Rust/Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+
 # Python
+.venv/
 __pycache__/
 *.pyc
-pipeline/.venv/
 .pytest_cache/
 
-# Fonti scaricate (si rigenerano con pipeline/scarica.py)
+# Fonti scaricate dalla pipeline (si rigenerano con pipeline/scarica.py)
 sources/*
 !sources/VERSIONI.json
-!sources/README.md
 
 # File intermedi della pipeline
 build/
 
-# Mac
+# macOS e editor
 .DS_Store
-
-# Node / Tauri (fasi successive)
-node_modules/
-dist/
-src-tauri/target/
+.vscode/*
+!.vscode/extensions.json
+*.log

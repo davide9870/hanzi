@@ -1,0 +1,48 @@
+/* Variabili di progetto: colori, caratteri, misure. Unica fonte di verità. */
+:root {
+  /* Colori di base */
+  --porcellana: #eef0ec; /* sfondo della finestra */
+  --bianco: #ffffff; /* superfici */
+  --inchiostro: #1a2238; /* testo principale, pulsanti principali */
+  --ardesia: #4a5268; /* testo secondario */
+  --grigio: #5a6175; /* etichette, note */
+  --grigio-chiaro: #a4a9b7; /* zeri */
+  --linea: #d8dcd3; /* separatori sottili */
+  --bordo: #c9cec4; /* bordi dei controlli */
+  --cobalto: #2c55c9; /* link, focus, parole nuove */
+  --da-ripassare: #b4232f;
+  --griglia: #dde1d8; /* griglia 米字格, molto chiara */
+
+  /* Toni */
+  --tono-1: #b4232f;
+  --tono-2: #9a5800;
+  --tono-3: #0e7356;
+  --tono-4: #2c55c9;
+  --tono-5: #6b7285;
+
+  /* Esiti */
+  --giusto-fondo: #e2f1eb;
+  --giusto-testo: #0b5a43;
+  --tono-sbagliato-fondo: #f8ecd9;
+  --tono-sbagliato-testo: #7a4400;
+  --sillaba-sbagliata-fondo: #f8e3e5;
+  --sillaba-sbagliata-testo: #8e1b25;
+
+  /* Caratteri */
+  --font-ui: "Source Sans 3 Variable", "Source Sans 3", system-ui, sans-serif;
+  --font-pinyin: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
+  --font-hanzi: "Noto Serif SC Variable", "Noto Serif SC", "Songti SC", serif;
+
+  --corpo: 15px;
+  --interlinea: 1.45;
+  --titolo-pagina: 28px;
+  --titolo-sezione: 17px;
+
+  /* Raggi */
+  --raggio: 7px; /* controlli e pulsanti (6–8 px) */
+  --raggio-foglio: 14px; /* solo foglio della parola e coda di oggi */
+
+  /* Struttura */
+  --barra-laterale: 230px;
+  --contenuto-max: 1080px;
+}

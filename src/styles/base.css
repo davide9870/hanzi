@@ -1,0 +1,98 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--porcellana);
+  color: var(--inchiostro);
+  font-family: var(--font-ui);
+  font-size: var(--corpo);
+  line-height: var(--interlinea);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  font-size: var(--titolo-pagina);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 24px;
+}
+
+h2 {
+  font-size: var(--titolo-sezione);
+  font-weight: 600;
+  margin: 32px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--inchiostro);
+}
+
+a {
+  color: var(--cobalto);
+}
+
+/* Anello di focus di 2 px in cobalto, ovunque. */
+:focus-visible {
+  outline: 2px solid var(--cobalto);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.hanzi {
+  font-family: var(--font-hanzi);
+  font-weight: 400;
+}
+
+.pinyin {
+  font-family: var(--font-pinyin);
+}
+
+.nota {
+  color: var(--grigio);
+}
+
+.tono-1 { color: var(--tono-1); }
+.tono-2 { color: var(--tono-2); }
+.tono-3 { color: var(--tono-3); }
+.tono-4 { color: var(--tono-4); }
+.tono-5 { color: var(--tono-5); }
+
+/* Pulsanti: principale in inchiostro, secondario bianco. Nessuna ombra. */
+button {
+  font: inherit;
+  border-radius: var(--raggio);
+  border: 1px solid var(--bordo);
+  background: var(--bianco);
+  color: var(--inchiostro);
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+button.principale {
+  background: var(--inchiostro);
+  border-color: var(--inchiostro);
+  color: var(--bianco);
+}
+
+input[type="text"] {
+  font: inherit;
+  border-radius: var(--raggio);
+  border: 1px solid var(--bordo);
+  background: var(--bianco);
+  color: var(--inchiostro);
+  padding: 8px 12px;
+}
+
+label {
+  color: var(--grigio);
+}

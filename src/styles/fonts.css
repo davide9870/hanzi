@@ -1,0 +1,9 @@
+/*
+ * Font inclusi nell'app (licenza SIL OFL 1.1, testi in public/licenses).
+ * Vite copia i file .woff2 dentro dist/: niente download all'avvio.
+ * Noto Serif SC è diviso in ~100 pezzi per intervallo Unicode;
+ * il browser carica solo quelli dei caratteri che compaiono a schermo.
+ */
+@import "@fontsource-variable/source-sans-3/index.css";
+@import "@fontsource-variable/source-serif-4/index.css";
+@import "@fontsource-variable/noto-serif-sc/index.css";
