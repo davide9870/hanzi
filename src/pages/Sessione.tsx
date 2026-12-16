@@ -328,7 +328,22 @@ function Retro({
             {word.simp}
           </div>
           <div class="foglio__lettura">
-            <Pinyin reading={shown} size={30} />
+            <div class="foglio__pinyin">
+              <Pinyin reading={shown} size={30} />
+              {word.ipa && (
+                <div
+                  class={word.ipa_status === "rules" ? "ipa ipa--regole" : "ipa"}
+                  title={
+                    word.ipa_status === "rules"
+                      ? "IPA calcolata dal pinyin con regole: Wiktionary non ha questa parola. Può non essere precisa."
+                      : "Trascrizione fonetica (IPA) da Wiktionary"
+                  }
+                >
+                  <span lang="und-fonipa">[{word.ipa}]</span>
+                  {word.ipa_status === "rules" && <span class="ipa__nota"> calcolata con regole</span>}
+                </div>
+              )}
+            </div>
             <span class="foglio__audio">
               <button type="button" class="tondo" aria-label="Ascolta" onClick={() => void platform.speak(word.simp)}>
                 ▶
@@ -411,7 +426,7 @@ function Retro({
               <h2 class="titolo-riga">
                 Esempi
                 <button type="button" class="link" onClick={() => setShowPinyin((v) => !v)}>
-                  {showPinyin ? "Nascondi il pinyin" : "Mostra il pinyin"}
+                  {showPinyin ? "Nascondi pinyin e IPA" : "Mostra pinyin e IPA"}
                 </button>
               </h2>
               <ul class="esempi">
@@ -425,6 +440,11 @@ function Retro({
                         {s.zh}
                       </div>
                       {showPinyin && <SentencePinyin text={s.pinyin} />}
+                      {showPinyin && s.ipa && (
+                        <div class="ipa esempi__ipa" lang="und-fonipa">
+                          [{s.ipa}]
+                        </div>
+                      )}
                       <div>{s.it ?? s.en}</div>
                       {s.it && s.en && <div class="nota piccola">{s.en}</div>}
                     </div>
