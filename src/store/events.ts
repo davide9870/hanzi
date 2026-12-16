@@ -114,7 +114,21 @@ export interface CustomWordEvent extends Base {
   deleted: boolean;
 }
 
-export type ProgressEvent = ReviewEvent | TranslationEvent | SettingEvent | DeckEvent | CustomWordEvent;
+/**
+ * Commento personale su una parola. Legato alla parola (non al mazzo), quindi
+ * visibile in tutti i mazzi. Per ogni parola vale l'ultimo evento; un testo
+ * vuoto cancella il commento.
+ */
+export interface CommentEvent extends Base {
+  type: "comment";
+  word: string;
+  text: string;
+}
+
+/** Lunghezza massima di un commento (caratteri). */
+export const MAX_COMMENT = 2000;
+
+export type ProgressEvent = ReviewEvent | TranslationEvent | SettingEvent | DeckEvent | CustomWordEvent | CommentEvent;
 
 /** Distribuzione: tutto quello che serve a un evento tranne id, dispositivo e ora. */
 export type EventInput =
@@ -122,7 +136,8 @@ export type EventInput =
   | Omit<TranslationEvent, keyof Base>
   | Omit<SettingEvent, keyof Base>
   | Omit<DeckEvent, keyof Base>
-  | Omit<CustomWordEvent, keyof Base>;
+  | Omit<CustomWordEvent, keyof Base>
+  | Omit<CommentEvent, keyof Base>;
 
 /** Ordine canonico degli eventi: per ora, poi per id (così l'ordine è lo stesso su ogni dispositivo). */
 export function compareEvents(a: Pick<Base, "at" | "id">, b: Pick<Base, "at" | "id">): number {
@@ -186,6 +201,10 @@ export function invalidReason(x: unknown): string | null {
     case "translation":
       if (typeof e.word !== "string" || !e.word) return "parola mancante";
       if (typeof e.it !== "string") return "traduzione non valida";
+      return null;
+    case "comment":
+      if (typeof e.word !== "string" || !e.word) return "parola mancante";
+      if (typeof e.text !== "string" || e.text.length > MAX_COMMENT) return "commento non valido";
       return null;
     case "deck":
       if (typeof e.deck !== "string" || !e.deck.startsWith(CUSTOM_DECK_PREFIX)) return "id del mazzo non valido";

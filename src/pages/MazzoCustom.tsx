@@ -4,6 +4,7 @@ import { Pinyin } from "../components/Pinyin";
 import type { Dataset, Word } from "../data/types";
 import { checkCustomWord, searchWords, type CustomWordInput } from "../lib/custom";
 import { meaning } from "../lib/queue";
+import { MAX_COMMENT } from "../store/events";
 import type { EventStore } from "../store/progress";
 
 interface Props {
@@ -41,6 +42,8 @@ export function MazzoCustom({ data, store, deckId, onChange, onClose }: Props) {
   const [words, setWords] = useState<string[]>(existing?.words.filter((id) => data.words.has(id)) ?? []);
   const [query, setQuery] = useState("");
   const [form, setForm] = useState<CustomWordInput>(EMPTY);
+  /** Commento personale della parola in scrittura (si salva insieme alla parola). */
+  const [comment, setComment] = useState("");
   /** Parola custom in modifica (null = se ne sta scrivendo una nuova). */
   const [editing, setEditing] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
@@ -69,9 +72,11 @@ export function MazzoCustom({ data, store, deckId, onChange, onClose }: Props) {
   function saveWord() {
     if (!check.ok) return;
     const id = store.saveCustomWord({ id: editing ?? undefined, ...form });
+    store.setComment(id, comment);
     onChange(); // data.words ha già la parola aggiornata dopo onChange
     if (!inDeck.has(id)) setWords([...words, id]);
     setForm(EMPTY);
+    setComment("");
     setEditing(null);
     setShowForm(false);
   }
@@ -80,6 +85,7 @@ export function MazzoCustom({ data, store, deckId, onChange, onClose }: Props) {
     const cw = store.customWords().find((x) => x.id === w.id);
     if (!cw) return;
     setForm({ simp: cw.simp, pinyin: cw.pinyin, it: cw.it, en: cw.en });
+    setComment(store.comment(cw.id));
     setEditing(w.id);
     setShowForm(true);
     setConfirm(null);
@@ -91,6 +97,7 @@ export function MazzoCustom({ data, store, deckId, onChange, onClose }: Props) {
     setWords(words.filter((id) => id !== editing));
     onChange();
     setForm(EMPTY);
+    setComment("");
     setEditing(null);
     setShowForm(false);
     setConfirm(null);
@@ -189,6 +196,16 @@ export function MazzoCustom({ data, store, deckId, onChange, onClose }: Props) {
               <input type="text" value={form.en} placeholder="hello" onInput={set("en")} />
             </label>
           </div>
+          <label class="campo campo--largo">
+            Commento (facoltativo, solo tuo)
+            <textarea
+              rows={2}
+              value={comment}
+              maxLength={MAX_COMMENT}
+              placeholder="Un trucco per ricordarla, dove l'hai sentita…"
+              onInput={(e) => setComment((e.currentTarget as HTMLTextAreaElement).value)}
+            />
+          </label>
           {valid && (
             <div class="anteprima-pinyin" aria-label="Anteprima del pinyin">
               <Pinyin reading={numbered} size={26} />
@@ -214,6 +231,8 @@ export function MazzoCustom({ data, store, deckId, onChange, onClose }: Props) {
                 setShowForm(false);
                 setEditing(null);
                 setForm(EMPTY);
+                setComment("");
+    setComment("");
                 setConfirm(null);
               }}
             >

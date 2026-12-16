@@ -994,3 +994,10 @@ button.pericolo { color: var(--sillaba-sbagliata-testo); border-color: var(--sil
 .colonne--pari th[scope="row"] { white-space: nowrap; }
 .colonne--pari .barra-cella { width: 40px; }
 .colonne--pari td { padding-left: 6px; padding-right: 6px; }
+
+/* Commento personale */
+.commento textarea, .campo--largo textarea {
+  width: 100%; box-sizing: border-box; resize: vertical; font: inherit;
+  padding: 8px 10px; border: 1px solid var(--linea); border-radius: var(--raggio); background: inherit; color: inherit;
+}
+.campo--largo { max-width: 100%; }

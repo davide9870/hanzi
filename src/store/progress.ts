@@ -20,6 +20,7 @@ import {
   uuidv7,
   CUSTOM_DECK_PREFIX,
   CUSTOM_WORD_PREFIX,
+  MAX_COMMENT,
   type CardKind,
   type EventInput,
   type ProgressEvent,
@@ -90,6 +91,10 @@ export interface ProgressStore {
   /** Traduzione italiana corretta a mano, se c'è. */
   translation(word: string): string | undefined;
   editTranslation(word: string, it: string): void;
+  /** Commento personale sulla parola ("" se non c'è). Vale in tutti i mazzi. */
+  comment(word: string): string;
+  /** Salva il commento della parola; un testo vuoto lo cancella. */
+  setComment(word: string, text: string, at?: number): void;
   setSetting<K extends keyof Settings>(key: K, value: Settings[K]): Promise<void>;
   /** Numero di eventi (risposte, correzioni, impostazioni). */
   eventCount(): number;
@@ -200,6 +205,21 @@ export class EventStore implements ProgressStore {
 
   editTranslation(word: string, it: string) {
     this.record({ type: "translation", word, it: it.trim() });
+  }
+
+  comment(word: string) {
+    return this.state.comment(word);
+  }
+
+  /** Parole che hanno un commento. */
+  commentedWords(): string[] {
+    return this.state.commentedWords;
+  }
+
+  setComment(word: string, text: string, at?: number) {
+    const t = text.trim().slice(0, MAX_COMMENT);
+    if (t === this.comment(word)) return; // niente evento se non cambia nulla
+    this.record({ type: "comment", word, text: t }, at);
   }
 
   async setSetting<K extends keyof Settings>(key: K, value: Settings[K]) {
