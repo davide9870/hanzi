@@ -24,6 +24,8 @@ export function App() {
   const [queue, setQueue] = useState<SessionItem[] | null>(null);
   // Cambia a ogni ripasso: obbliga a ricalcolare la coda di oggi.
   const [tick, setTick] = useState(0);
+  // Parole nuove oltre il limite di oggi, chieste da Studia (si azzera al riavvio).
+  const [extraNew, setExtraNew] = useState(0);
   const [backup, setBackup] = useState<BackupStatus | null>(null);
 
   /** Rimette nei dati i mazzi e le parole creati a mano, dopo una modifica o un'importazione. */
@@ -85,6 +87,7 @@ export function App() {
 
   const plan: Plan = buildPlan(data.decks, store, Date.now(), {
     cards: ["recognize", "write"],
+    newPerDay: store.settings.newPerDay + extraNew,
     skipWrite: (id) => !!data.words.get(id)?.noStrokes,
   }); // tick forza il ricalcolo
   void tick;
@@ -92,7 +95,7 @@ export function App() {
     <div class="shell">
       <Sidebar active={section} onNavigate={setSection} due={plan.dueCards.length} backup={backup} />
       <main class="content">
-        {section === "studia" && <Studia data={data} plan={plan} store={store} onStart={(mode: ExerciseMode) => setQueue(sessionItems(plan, mode))} />}
+        {section === "studia" && <Studia data={data} plan={plan} store={store} onMoreNew={(n) => setExtraNew((x) => x + n)} onStart={(mode: ExerciseMode) => setQueue(sessionItems(plan, mode))} />}
         {section === "mazzi" && <Mazzi
             data={data}
             rows={plan.rows}

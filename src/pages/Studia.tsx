@@ -8,6 +8,8 @@ interface StudiaProps {
   plan: Plan;
   store: ProgressStore;
   onStart: (mode: ExerciseMode) => void;
+  /** Chiede altre parole nuove oltre il limite di oggi. */
+  onMoreNew?: (n: number) => void;
 }
 
 function pct(r: DeckRow) {
@@ -76,7 +78,7 @@ function FreqTable({ rows }: { rows: DeckRow[] }) {
   );
 }
 
-export function Studia({ data, plan, store, onStart }: StudiaProps) {
+export function Studia({ data, plan, store, onStart, onMoreNew }: StudiaProps) {
   const all = sessionItems(plan, "mix");
   const nRecognize = sessionItems(plan, "recognize").length;
   const nWrite = sessionItems(plan, "write").length;
@@ -88,6 +90,8 @@ export function Studia({ data, plan, store, onStart }: StudiaProps) {
   const preview = queue.slice(0, 7).map((id) => data.words.get(id)!);
   const dueNow = plan.dueCards.length;
   const newNow = plan.newIds.length;
+  // Parole mai viste nei mazzi attivi che oggi non entrano per il limite giornaliero.
+  const unseen = plan.rows.filter((r) => r.active).reduce((a, r) => a + (r.total - r.started - r.newToday), 0);
 
   return (
     <div class="page">
@@ -96,6 +100,16 @@ export function Studia({ data, plan, store, onStart }: StudiaProps) {
           ? "Per oggi hai finito"
           : `Oggi hai ${dueNow} ${dueNow === 1 ? "ripasso" : "ripassi"} e ${newNow} ${newNow === 1 ? "parola nuova" : "parole nuove"}`}
       </h1>
+
+      {newNow === 0 && unseen > 0 && onMoreNew && (
+        <p class="nota">
+          Hai raggiunto il limite di {store.settings.newPerDay} {store.settings.newPerDay === 1 ? "parola nuova" : "parole nuove"} al giorno (lo cambi in Dati), ma i mazzi attivi
+          hanno ancora parole mai viste.{" "}
+          <button type="button" class="link" onClick={() => onMoreNew(Math.min(10, unseen))}>
+            Studia {Math.min(10, unseen)} {Math.min(10, unseen) === 1 ? "parola nuova" : "parole nuove"} in più
+          </button>
+        </p>
+      )}
 
       <section class="coda" aria-label="Coda di oggi">
         <div class="coda__parole" lang="zh-CN">

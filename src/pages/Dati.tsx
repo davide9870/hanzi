@@ -1,6 +1,7 @@
 /** Dati e sincronizzazione: progressi, backup, studio, telefono, voce e microfono, fonti. */
 import { useEffect, useState } from "preact/hooks";
 import { loadAutoAudio, saveAutoAudio, saveAutoBackup } from "../lib/prefs";
+import { applyZoom, clampZoom, loadZoom, ZOOM_STEP } from "../lib/zoom";
 import { platform } from "../platform";
 import { chineseVoiceName } from "../platform/speech";
 import { BackupError, backupFileName } from "../store/backup";
@@ -41,6 +42,12 @@ export function Dati({ store, backup, onBackup, onChange }: DatiProps) {
   const [mic, setMic] = useState<keyof typeof MIC_TEXT>("unknown");
   const [busy, setBusy] = useState(false);
   const [autoAudio, setAutoAudio] = useState(loadAutoAudio);
+  const [zoom, setZoom] = useState(loadZoom);
+  function changeZoom(v: number) {
+    const z = clampZoom(v);
+    applyZoom(z);
+    setZoom(z);
+  }
 
   useEffect(() => {
     let live = true;
@@ -218,6 +225,25 @@ export function Dati({ store, backup, onBackup, onChange }: DatiProps) {
           La versione per Android arriverà più avanti. I tuoi progressi sono già nel formato giusto: ogni risposta è un
           evento con un identificatore unico, così Mac e telefono potranno scambiarsi i dati senza conflitti.
         </p>
+      </section>
+
+      <section>
+        <h2>Zoom</h2>
+        <div class="azioni-dati">
+          <button type="button" onClick={() => changeZoom(zoom - ZOOM_STEP)} aria-label="Riduci lo zoom">
+            −
+          </button>
+          <span class="num" aria-live="polite">
+            {Math.round(zoom * 100)}%
+          </span>
+          <button type="button" onClick={() => changeZoom(zoom + ZOOM_STEP)} aria-label="Ingrandisci lo zoom">
+            +
+          </button>
+          <button type="button" onClick={() => changeZoom(1)}>
+            100%
+          </button>
+        </div>
+        <p class="nota piccola">Vale per tutta l'app. Scorciatoie: ⌘+ per ingrandire, ⌘− per ridurre, ⌘0 per tornare al 100%.</p>
       </section>
 
       <section>
