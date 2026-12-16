@@ -56,7 +56,12 @@ export function Sessione({ data, queue: initial, store, onExit }: Props) {
     if (!word || !item || phase.kind !== "back") return;
     if (phase.card === "recognize") {
       const outcome = phase.result?.outcome ?? "unknown";
-      store.review({ word: word.id, card: "recognize", grade: g, pinyin: outcome, ms: phase.ms });
+      const tones = (phase.result?.syllables ?? []).flatMap((x) =>
+        x.expected && x.written && (x.status === "ok" || x.status === "tone")
+          ? [[x.expected.tone, x.written.tone] as [number, number]]
+          : [],
+      );
+      store.review({ word: word.id, card: "recognize", grade: g, pinyin: outcome, ms: phase.ms, tones });
       setStats((s) => ({
         ...s,
         correct: s.correct + (outcome === "correct" ? 1 : 0),
