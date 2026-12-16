@@ -18,6 +18,8 @@ import type { EventLog } from "../platform/eventlog";
 import { backupToText, makeBackup, parseBackup } from "./backup";
 import {
   uuidv7,
+  CUSTOM_DECK_PREFIX,
+  CUSTOM_WORD_PREFIX,
   type CardKind,
   type EventInput,
   type ProgressEvent,
@@ -32,10 +34,12 @@ import {
   ProgressState,
   SNAPSHOT_VERSION,
   type CardState,
+  type CustomDeck,
+  type CustomWord,
 } from "./scheduler";
 
 export type { CardKind, Settings } from "./events";
-export type { CardState } from "./scheduler";
+export type { CardState, CustomDeck, CustomWord } from "./scheduler";
 export { dayStart, nextDayStart } from "./scheduler";
 
 export interface ReviewInput {
@@ -203,6 +207,52 @@ export class EventStore implements ProgressStore {
     this.record({ type: "setting", key, value } as EventInput);
     // Con una ritenzione diversa cambiano tutte le scadenze: si ricalcola.
     if (this.state.settings.retention !== before) await this.replayAll();
+  }
+
+  /** Mazzi creati a mano. */
+  customDecks(): CustomDeck[] {
+    return this.state.customDecks;
+  }
+
+  /** Parole inserite a mano. */
+  customWords(): CustomWord[] {
+    return this.state.customWords;
+  }
+
+  /** Crea un mazzo (senza `id`) o ne cambia nome e parole (con `id`). Restituisce l'id. */
+  saveDeck(deck: { id?: string; name: string; words: string[] }): string {
+    const id = deck.id ?? CUSTOM_DECK_PREFIX + uuidv7();
+    this.record({ type: "deck", deck: id, name: deck.name.trim(), words: [...new Set(deck.words)], deleted: false });
+    return id;
+  }
+
+  /** Toglie un mazzo. Le parole e i progressi restano. */
+  deleteDeck(id: string): void {
+    const d = this.state.customDecks.find((x) => x.id === id);
+    if (!d) return;
+    this.record({ type: "deck", deck: id, name: d.name, words: d.words, deleted: true });
+  }
+
+  /** Crea una parola (senza `id`) o la modifica (con `id`). Restituisce l'id. */
+  saveCustomWord(w: { id?: string; simp: string; pinyin: string; it: string; en: string }): string {
+    const id = w.id ?? CUSTOM_WORD_PREFIX + uuidv7();
+    this.record({
+      type: "customWord",
+      word: id,
+      simp: w.simp.trim(),
+      pinyin: w.pinyin.trim(),
+      it: w.it.trim(),
+      en: w.en.trim(),
+      deleted: false,
+    });
+    return id;
+  }
+
+  /** Toglie una parola custom da tutti i mazzi. I progressi restano nell'archivio. */
+  deleteCustomWord(id: string): void {
+    const w = this.state.customWords.find((x) => x.id === id);
+    if (!w) return;
+    this.record({ type: "customWord", word: id, simp: w.simp, pinyin: w.pinyin, it: w.it, en: w.en, deleted: true });
   }
 
   eventCount() {

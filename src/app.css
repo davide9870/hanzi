@@ -930,3 +930,28 @@ tr.spento th, tr.spento .num { color: var(--grigio); }
   .valori > div:nth-child(3) { padding-left: 0; border-left: 0; }
   .esito-barra { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* Mazzi personalizzati */
+.campo { display: flex; flex-direction: column; gap: 4px; max-width: 420px; margin: 10px 0; }
+.campo input, .modulo input[type="text"], .campo input[type="search"] {
+  font: inherit;
+  border-radius: var(--raggio);
+  border: 1px solid var(--bordo);
+  background: var(--bianco);
+  color: var(--inchiostro);
+  padding: 8px 12px;
+}
+.modulo { border: 1px solid var(--linea); border-radius: var(--raggio); padding: 14px 16px; max-width: 640px; }
+.modulo .campi { gap: 16px; }
+.modulo input.hanzi { font-size: 22px; width: 160px; }
+.elenco-parole { max-width: 640px; }
+.riga-parola { display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+.riga-parola__hanzi { font-size: 26px; }
+.riga-parola__testo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.riga-parola__azioni { display: flex; gap: 12px; align-items: center; }
+th button.link { margin-left: 10px; }
+.anteprima-pinyin { margin: 10px 0; }
+.anteprima-pinyin ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.nota.avviso { color: var(--da-ripassare); }
+button.pericolo { color: var(--sillaba-sbagliata-testo); border-color: var(--sillaba-sbagliata-testo); }
+.azioni-fine { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--linea); }

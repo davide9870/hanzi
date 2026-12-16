@@ -24,6 +24,10 @@ export interface Word {
   freq: number | null;
   pos: string[] | null;
   sentences: string[];
+  /** Parola inserita a mano (non viene dai dati della pipeline). */
+  custom?: boolean;
+  /** Mancano i dati dei tratti di qualche carattere: niente esercizio "Scrivi". */
+  noStrokes?: boolean;
 }
 
 export interface Sentence {
@@ -37,7 +41,7 @@ export interface Sentence {
 
 export interface Deck {
   id: string;
-  kind: "hsk" | "freq";
+  kind: "hsk" | "freq" | "custom";
   name: string;
   note?: string;
   words: string[];

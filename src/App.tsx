@@ -2,7 +2,9 @@
 import { useEffect, useState } from "preact/hooks";
 import { Sidebar, type Section } from "./components/Sidebar";
 import { loadDataset } from "./data/load";
+import { markStrokes } from "./data/strokes";
 import type { Dataset } from "./data/types";
+import { applyCustom } from "./lib/custom";
 import { buildPlan, sessionItems, type ExerciseMode, type Plan, type SessionItem } from "./lib/queue";
 import { Dati } from "./pages/Dati";
 import { Mazzi } from "./pages/Mazzi";
@@ -24,11 +26,20 @@ export function App() {
   const [tick, setTick] = useState(0);
   const [backup, setBackup] = useState<BackupStatus | null>(null);
 
+  /** Rimette nei dati i mazzi e le parole creati a mano, dopo una modifica o un'importazione. */
+  const refreshCustom = (d: Dataset, s: EventStore) => {
+    applyCustom(d, s);
+    void markStrokes(d).then((changed) => changed && setTick((t) => t + 1));
+    setTick((t) => t + 1);
+  };
+
   useEffect(() => {
     // Parole e progressi si caricano insieme; poi si applicano le traduzioni corrette a mano.
     Promise.all([loadDataset(), openStore()]).then(
       ([d, s]) => {
         applyTranslations(d, s);
+        applyCustom(d, s);
+        void markStrokes(d).then((changed) => changed && setTick((t) => t + 1));
         flushOnHide(s);
         setStore(s);
         setData(d);
@@ -59,14 +70,23 @@ export function App() {
     );
   }
 
-  const plan: Plan = buildPlan(data.decks, store, Date.now(), { cards: ["recognize", "write"] }); // tick forza il ricalcolo
+  const plan: Plan = buildPlan(data.decks, store, Date.now(), {
+    cards: ["recognize", "write"],
+    skipWrite: (id) => !!data.words.get(id)?.noStrokes,
+  }); // tick forza il ricalcolo
   void tick;
   return (
     <div class="shell">
       <Sidebar active={section} onNavigate={setSection} due={plan.dueCards.length} backup={backup} />
       <main class="content">
         {section === "studia" && <Studia data={data} plan={plan} store={store} onStart={(mode: ExerciseMode) => setQueue(sessionItems(plan, mode))} />}
-        {section === "mazzi" && <Mazzi rows={plan.rows} store={store} onChange={() => setTick((t) => t + 1)} />}
+        {section === "mazzi" && <Mazzi
+            data={data}
+            rows={plan.rows}
+            store={store}
+            onChange={() => setTick((t) => t + 1)}
+            onCustomChange={() => refreshCustom(data, store)}
+          />}
         {section === "statistiche" && (
           <Statistiche
             rows={plan.rows}
@@ -75,7 +95,7 @@ export function App() {
           />
         )}
         {section === "dati" && (
-          <Dati store={store} backup={backup} onBackup={setBackup} onChange={() => setTick((t) => t + 1)} />
+          <Dati store={store} backup={backup} onBackup={setBackup} onChange={() => refreshCustom(data, store)} />
         )}
         {section === "anteprima" && <Preview />}
       </main>

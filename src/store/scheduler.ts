@@ -17,6 +17,8 @@ import {
   compareEvents,
   DEFAULT_SETTINGS,
   type CardKind,
+  type CustomWordEvent,
+  type DeckEvent,
   type ProgressEvent,
   type Settings,
   type SettingEvent,
@@ -53,6 +55,23 @@ export interface Translation {
   id: string;
 }
 
+/** Mazzo creato a mano, come risulta dall'ultimo evento (non cancellato). */
+export interface CustomDeck {
+  id: string;
+  name: string;
+  words: string[];
+}
+
+/** Parola inserita a mano, come risulta dall'ultimo evento (non cancellata). */
+export interface CustomWord {
+  id: string;
+  simp: string;
+  /** Pinyin numerico ("ni3 hao3"). */
+  pinyin: string;
+  it: string;
+  en: string;
+}
+
 /** Lo stato completo, ricavato dagli eventi. */
 export interface Snapshot {
   /** Versione del formato della cache: se cambia, si ricalcola tutto. */
@@ -69,8 +88,11 @@ export interface Snapshot {
   settings: { [K in keyof Settings]?: { value: Settings[K]; at: number; id: string } };
   /** Parola → ora dell'ultimo errore di tono. */
   toneErrors: [string, number][];
+  /** Ultimo evento di ogni mazzo e di ogni parola custom (anche cancellati: servono a ordinare gli eventi). */
+  decks: [string, DeckEvent][];
+  customWords: [string, CustomWordEvent][];
 }
-export const SNAPSHOT_VERSION = 1;
+export const SNAPSHOT_VERSION = 2;
 
 /** Ora in cui comincia la giornata di studio: chi studia a mezzanotte e mezza è ancora in "ieri". */
 export const DAY_START_HOUR = 4;
@@ -146,6 +168,8 @@ export class ProgressState {
   readonly cards = new Map<string, CardState>();
   readonly translations = new Map<string, Translation>();
   readonly toneErrors = new Map<string, number>();
+  private readonly deckLog = new Map<string, DeckEvent>();
+  private readonly customWordLog = new Map<string, CustomWordEvent>();
   settingsLog: Snapshot["settings"] = {};
   last: { at: number; id: string } | null = null;
   upto = "";
@@ -170,6 +194,8 @@ export class ProgressState {
     for (const c of snap.cards) s.cards.set(cardKey(c.word, c.card), c);
     for (const [w, t] of snap.translations) s.translations.set(w, t);
     for (const [w, t] of snap.toneErrors) s.toneErrors.set(w, t);
+    for (const [k, e] of snap.decks) s.deckLog.set(k, e);
+    for (const [k, e] of snap.customWords) s.customWordLog.set(k, e);
     s.settingsLog = { ...snap.settings };
     s.last = snap.last;
     s.upto = snap.upto;
@@ -188,7 +214,25 @@ export class ProgressState {
       translations: [...this.translations],
       settings: { ...this.settingsLog },
       toneErrors: [...this.toneErrors],
+      decks: [...this.deckLog],
+      customWords: [...this.customWordLog],
     };
+  }
+
+  /** Mazzi creati a mano, nell'ordine di creazione (l'id contiene l'ora). */
+  get customDecks(): CustomDeck[] {
+    return [...this.deckLog.values()]
+      .filter((e) => !e.deleted)
+      .map((e) => ({ id: e.deck, name: e.name, words: e.words }))
+      .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  }
+
+  /** Parole inserite a mano (non cancellate). */
+  get customWords(): CustomWord[] {
+    return [...this.customWordLog.values()]
+      .filter((e) => !e.deleted)
+      .map((e) => ({ id: e.word, simp: e.simp, pinyin: e.pinyin, it: e.it, en: e.en }))
+      .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
 
   get settings(): Settings {
@@ -216,6 +260,12 @@ export class ProgressState {
         return;
       case "translation":
         this.translations.set(e.word, { it: e.it, at: e.at, id: e.id });
+        return;
+      case "deck":
+        this.deckLog.set(e.deck, e);
+        return;
+      case "customWord":
+        this.customWordLog.set(e.word, e);
         return;
       case "setting":
         (this.settingsLog as Record<string, unknown>)[e.key] = { value: e.value, at: e.at, id: e.id };
