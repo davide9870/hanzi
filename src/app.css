@@ -661,3 +661,7 @@ button.tondo {
 button.link.esci {
   color: var(--inchiostro);
 }
+
+.esempi__py {
+  font-size: 15px;
+}

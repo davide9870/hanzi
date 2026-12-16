@@ -7,6 +7,8 @@ import type { Dataset, Word } from "../data/types";
 import { meaning, posLabel } from "../lib/queue";
 import {
   accentSyllable,
+  accentedSyllables,
+  parsePinyin,
   checkPinyin,
   describeSyllable,
   GRADE_NAMES,
@@ -233,7 +235,6 @@ function Retro({
   onGrade: (g: Grade) => void;
 }) {
   const [selected, setSelected] = useState<Grade>(phase.suggested);
-  const [showPinyin, setShowPinyin] = useState(false);
   const intervals = store.previewIntervals(word.id);
 
   useEffect(() => {
@@ -355,9 +356,6 @@ function Retro({
             <section>
               <h2 class="titolo-riga">
                 Esempi
-                <button type="button" class="link" onClick={() => setShowPinyin((v) => !v)}>
-                  {showPinyin ? "Nascondi il pinyin" : "Mostra il pinyin"}
-                </button>
               </h2>
               <ul class="esempi">
                 {sentences.map((s) => (
@@ -369,7 +367,7 @@ function Retro({
                       <div class="hanzi esempi__zh" lang="zh-CN">
                         {s.zh}
                       </div>
-                      {showPinyin && <div class="pinyin nota">{s.pinyin}</div>}
+                      <SentencePinyin text={s.pinyin} />
                       <div>{s.it ?? s.en}</div>
                       {s.it && s.en && <div class="nota piccola">{s.en}</div>}
                     </div>
@@ -429,6 +427,34 @@ function Banner({ phase }: { phase: Extract<Phase, { kind: "back" }> }) {
           ))}
         </ul>
       )}
+    </div>
+  );
+}
+
+/** Pinyin di una frase con le sillabe colorate per tono; ciò che non si riesce a leggere resta nero. */
+function SentencePinyin({ text }: { text: string }) {
+  const parts = text.split(/([\p{L}\p{M}]+)/u);
+  return (
+    <div class="pinyin esempi__py">
+      {parts.map((part, i) => {
+        if (i % 2 === 0) return part;
+        try {
+          const syl = parsePinyin(part);
+          const txt = accentedSyllables(part);
+          if (syl.length === 0) return part;
+          return (
+            <span key={i}>
+              {syl.map((s, j) => (
+                <span key={j} class={`tono-${s.tone}`}>
+                  {txt[j]}
+                </span>
+              ))}
+            </span>
+          );
+        } catch {
+          return part;
+        }
+      })}
     </div>
   );
 }
