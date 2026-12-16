@@ -148,3 +148,18 @@ describe("risposte giuste per esercizio", () => {
     expect(exerciseAccuracy([]).write.pct).toBeNull();
   });
 });
+
+describe("calendario del mese", () => {
+  it("ha settimane complete da lunedì, segna oggi e conta i ripassi", async () => {
+    const { monthCalendar } = await import("../src/lib/stats");
+    const now = new Date(2026, 11, 16, 12).getTime(); // mercoledì 16 dicembre 2026
+    const cal = monthCalendar([rev(now), rev(now)], now, 2026, 11);
+    expect(cal.every((w) => w.length === 7)).toBe(true);
+    const days = cal.flat();
+    const today = days.find((d) => d.today)!;
+    expect(today.key).toBe("2026-12-16");
+    expect(today.count).toBe(2);
+    expect(days.filter((d) => d.inMonth).length).toBe(31);
+    expect(cal[0][0].key).toBe("2026-11-30"); // 1 dicembre 2026 è un martedì
+  });
+});

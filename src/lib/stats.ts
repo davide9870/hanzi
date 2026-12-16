@@ -180,6 +180,52 @@ export function calendar(events: readonly ProgressEvent[], now: number, weeks = 
   return out;
 }
 
+export interface MonthDay {
+  key: string;
+  /** Numero del giorno nel mese (1–31). */
+  day: number;
+  /** Il giorno appartiene al mese mostrato (gli altri sono i giorni di raccordo). */
+  inMonth: boolean;
+  count: number;
+  level: 0 | 1 | 2 | 3 | 4;
+  today: boolean;
+  future: boolean;
+}
+
+/**
+ * Un mese di calendario a settimane da lunedì a domenica, con i giorni dei mesi
+ * vicini a completare la prima e l'ultima riga. `month` va da 0 (gennaio) a 11.
+ */
+export function monthCalendar(events: readonly ProgressEvent[], now: number, year: number, month: number): MonthDay[][] {
+  const perDay = new Map<string, number>();
+  for (const e of reviewsOf(events)) perDay.set(dayKey(e.at), (perDay.get(dayKey(e.at)) ?? 0) + 1);
+  const todayKey = dayKey(now);
+  const p = (n: number) => String(n).padStart(2, "0");
+
+  const firstOfMonth = new Date(year, month, 1, 12);
+  const lead = (firstOfMonth.getDay() + 6) % 7; // lunedì = 0
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const rows = Math.ceil((lead + daysInMonth) / 7);
+
+  const days: Omit<MonthDay, "level">[] = [];
+  for (let i = 0; i < rows * 7; i++) {
+    const d = new Date(year, month, 1 - lead + i, 12);
+    const key = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    days.push({
+      key,
+      day: d.getDate(),
+      inMonth: d.getMonth() === month && d.getFullYear() === year,
+      count: perDay.get(key) ?? 0,
+      today: key === todayKey,
+      future: key > todayKey,
+    });
+  }
+  const max = Math.max(0, ...days.filter((d) => d.inMonth).map((d) => d.count));
+  const out: MonthDay[][] = [];
+  for (let w = 0; w < rows; w++) out.push(days.slice(w * 7, w * 7 + 7).map((d) => ({ ...d, level: level(d.count, max) })));
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Risposte giuste per esercizio
 // ---------------------------------------------------------------------------

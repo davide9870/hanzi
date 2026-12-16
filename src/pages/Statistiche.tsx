@@ -5,7 +5,7 @@ import type { Tone } from "../lib/pinyin";
 import { toneName } from "../lib/pinyin";
 import type { DeckRow } from "../lib/queue";
 import {
-  calendar,
+  monthCalendar,
   exerciseAccuracy,
   headline,
   level,
@@ -29,6 +29,10 @@ const SHORT = ["1°", "2°", "3°", "4°", "neutro"];
 
 export function Statistiche({ rows, store, onReview }: StatProps) {
   const [events, setEvents] = useState<ProgressEvent[] | null>(null);
+  const [shown, setShown] = useState(() => {
+    const t = new Date();
+    return { year: t.getFullYear(), month: t.getMonth() };
+  });
   useEffect(() => {
     let live = true;
     void store.events().then((e) => live && setEvents(e));
@@ -40,10 +44,17 @@ export function Statistiche({ rows, store, onReview }: StatProps) {
   if (!events) return <p class="caricamento nota">Calcolo le statistiche…</p>;
 
   const now = Date.now();
+  const today = new Date(now);
+  const isCurrent = shown.year === today.getFullYear() && shown.month === today.getMonth();
+  const monthName = new Date(shown.year, shown.month, 1).toLocaleDateString("it-IT", { month: "long", year: "numeric" });
+  const moveMonth = (delta: number) => {
+    const d = new Date(shown.year, shown.month + delta, 1);
+    setShown({ year: d.getFullYear(), month: d.getMonth() });
+  };
   const h = headline(events, now);
   const s = streak(events, now);
   const conf = toneConfusion(events);
-  const cal = calendar(events, now);
+  const cal = monthCalendar(events, now, shown.year, shown.month);
   const acc = exerciseAccuracy(events);
 
   // Parole imparate: quelle iniziate (come nella tabella di Studia), tra i mazzi attivi.
@@ -131,19 +142,50 @@ export function Statistiche({ rows, store, onReview }: StatProps) {
         </>
       )}
 
-      <h2>Ultime 12 settimane</h2>
-      <div class="calendario" role="img" aria-label="Ripassi per giorno nelle ultime 12 settimane">
-        {cal.map((week, wi) => (
-          <div key={wi} class="calendario__sett">
-            {week.map((d) => (
-              <span
-                key={d.key}
-                class={`quadrato quadrato-${d.future ? "futuro" : d.level}`}
-                title={d.future ? undefined : `${d.key}: ${d.count} ${d.count === 1 ? "ripasso" : "ripassi"}`}
-              />
+      <h2>Calendario</h2>
+      <div class="mese">
+        <div class="mese__testa">
+          <button type="button" onClick={() => moveMonth(-1)} aria-label="Mese precedente">
+            ‹
+          </button>
+          <strong class="mese__nome">{monthName}</strong>
+          <button type="button" onClick={() => moveMonth(1)} aria-label="Mese successivo" disabled={isCurrent}>
+            ›
+          </button>
+          {!isCurrent && (
+            <button type="button" class="link" onClick={() => setShown({ year: today.getFullYear(), month: today.getMonth() })}>
+              Oggi
+            </button>
+          )}
+        </div>
+        <table class="mese__griglia" aria-label={`Ripassi per giorno, ${monthName}`}>
+          <thead>
+            <tr>
+              {["lun", "mar", "mer", "gio", "ven", "sab", "dom"].map((g) => (
+                <th key={g} scope="col">
+                  {g}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {cal.map((week, wi) => (
+              <tr key={wi}>
+                {week.map((d) => (
+                  <td
+                    key={d.key}
+                    class={`giorno giorno-${d.future ? "futuro" : d.level} ${d.inMonth ? "" : "giorno--fuori"} ${d.today ? "giorno--oggi" : ""}`}
+                    title={d.future ? undefined : `${d.key}: ${d.count} ${d.count === 1 ? "ripasso" : "ripassi"}`}
+                    aria-current={d.today ? "date" : undefined}
+                  >
+                    <span class="giorno__n">{d.day}</span>
+                    {d.inMonth && !d.future && d.count > 0 && <span class="giorno__c num">{d.count}</span>}
+                  </td>
+                ))}
+              </tr>
             ))}
-          </div>
-        ))}
+          </tbody>
+        </table>
       </div>
       <div class="legenda nota">
         Pochi ripassi
