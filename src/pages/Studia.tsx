@@ -1,11 +1,12 @@
 /** Schermata Studia: coda di oggi, scelta dell'esercizio, tabelle dei mazzi. */
 import type { Dataset } from "../data/types";
-import { estimateMinutes, NEW_PER_DAY, sessionQueue, type DeckRow, type Plan } from "../lib/queue";
-import { store } from "../store";
+import { estimateMinutes, sessionQueue, type DeckRow, type Plan } from "../lib/queue";
+import type { ProgressStore } from "../store/progress";
 
 interface StudiaProps {
   data: Dataset;
   plan: Plan;
+  store: ProgressStore;
   onStart: () => void;
 }
 
@@ -75,13 +76,12 @@ function FreqTable({ rows }: { rows: DeckRow[] }) {
   );
 }
 
-export function Studia({ data, plan, onStart }: StudiaProps) {
+export function Studia({ data, plan, store, onStart }: StudiaProps) {
   const queue = sessionQueue(plan);
   const hsk = plan.rows.filter((r) => r.deck.kind === "hsk");
   const freq = plan.rows.filter((r) => r.deck.kind === "freq");
-  const cards = store.all();
-  const toneErrors = cards.filter((c) => c.toneErrors > 0).length;
-  const forgotten = cards.filter((c) => c.lapses >= 2).length;
+  const toneErrors = store.recentToneErrors(Date.now()).length;
+  const forgotten = store.oftenForgotten().length;
   const preview = queue.slice(0, 7).map((id) => data.words.get(id)!);
   const dueNow = plan.dueIds.length;
   const newNow = plan.newIds.length;
@@ -128,7 +128,7 @@ export function Studia({ data, plan, onStart }: StudiaProps) {
           <HskTable rows={hsk} />
           <p class="nota piccola">
             HSK 7, 8 e 9 sono un&apos;unica lista ufficiale, divisa qui in tre parti per frequenza. Al giorno entrano al
-            massimo {NEW_PER_DAY} parole nuove.
+            massimo {store.settings.newPerDay} parole nuove.
           </p>
         </section>
         <section>
