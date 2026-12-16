@@ -21,12 +21,15 @@
     "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-dialog": "^2.9.0",
     "@tauri-apps/plugin-fs": "^2.8.0",
-    "preact": "^10.29.8"
+    "dexie": "^4.4.7",
+    "preact": "^10.29.8",
+    "ts-fsrs": "^5.4.2"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
     "@tauri-apps/cli": "^2.13.1",
     "@types/node": "^22.20.8",
+    "fake-indexeddb": "^6.2.9",
     "typescript": "^5.9.3",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
