@@ -27,7 +27,7 @@ interface Props {
 
 type Phase =
   | { kind: "front" }
-  | { kind: "back"; result: CheckResult | null; answer: string; suggested: Grade };
+  | { kind: "back"; result: CheckResult | null; answer: string; suggested: Grade; ms: number };
 
 export function Sessione({ data, queue: initial, store, onExit }: Props) {
   // La coda può allungarsi: un "Di nuovo" rimette la carta in fondo (una volta sola).
@@ -47,7 +47,7 @@ export function Sessione({ data, queue: initial, store, onExit }: Props) {
   function grade(g: Grade) {
     if (!word || phase.kind !== "back") return;
     const outcome = phase.result?.outcome ?? "unknown";
-    store.review(word.id, g, outcome, Date.now());
+    store.review({ word: word.id, card: "recognize", grade: g, pinyin: outcome, ms: phase.ms });
     setStats((s) => ({
       correct: s.correct + (outcome === "correct" ? 1 : 0),
       tone: s.tone + (outcome === "tone" ? 1 : 0),
@@ -111,6 +111,7 @@ export function Sessione({ data, queue: initial, store, onExit }: Props) {
               result,
               answer,
               suggested: suggestGrade(result?.outcome ?? "unknown", ms),
+              ms,
             });
           }}
         />

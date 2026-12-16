@@ -8,10 +8,12 @@ import { Segnaposto } from "./pages/Segnaposto";
 import { Sessione } from "./pages/Sessione";
 import { Studia } from "./pages/Studia";
 import { Preview } from "./pages/Preview";
-import { store } from "./store";
+import { applyTranslations, flushOnHide, openStore } from "./store";
+import type { EventStore } from "./store/progress";
 
 export function App() {
   const [data, setData] = useState<Dataset | null>(null);
+  const [store, setStore] = useState<EventStore | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [section, setSection] = useState<Section>("studia");
   const [queue, setQueue] = useState<string[] | null>(null);
@@ -19,11 +21,20 @@ export function App() {
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
-    loadDataset().then(setData, (e) => setError(String(e.message ?? e)));
+    // Parole e progressi si caricano insieme; poi si applicano le traduzioni corrette a mano.
+    Promise.all([loadDataset(), openStore()]).then(
+      ([d, s]) => {
+        applyTranslations(d, s);
+        flushOnHide(s);
+        setStore(s);
+        setData(d);
+      },
+      (e) => setError(String(e.message ?? e)),
+    );
   }, []);
 
   if (error) return <p class="errore">Non riesco a caricare i dati: {error}</p>;
-  if (!data) return <p class="caricamento nota">Carico le parole…</p>;
+  if (!data || !store) return <p class="caricamento nota">Carico le parole…</p>;
 
   if (queue) {
     return (
@@ -32,6 +43,7 @@ export function App() {
         queue={queue}
         store={store}
         onExit={() => {
+          void store.flush();
           setQueue(null);
           setTick((t) => t + 1);
         }}
@@ -45,9 +57,9 @@ export function App() {
     <div class="shell">
       <Sidebar active={section} onNavigate={setSection} due={plan.dueIds.length} />
       <main class="content">
-        {section === "studia" && <Studia data={data} plan={plan} onStart={() => setQueue(sessionQueue(plan))} />}
+        {section === "studia" && <Studia data={data} plan={plan} store={store} onStart={() => setQueue(sessionQueue(plan))} />}
         {section === "mazzi" && <Segnaposto titolo="Mazzi" testo="L'elenco dei mazzi arriva nella prossima parte della fase 2." />}
-        {section === "statistiche" && <Segnaposto titolo="Statistiche" testo="Le statistiche arrivano quando c'è l'archivio dei progressi." />}
+        {section === "statistiche" && <Segnaposto titolo="Statistiche" testo="Le statistiche arrivano nella fase 5." />}
         {section === "dati" && <Segnaposto titolo="Dati e sincronizzazione" testo="Backup e ripristino arrivano nella fase 5." />}
         {section === "anteprima" && <Preview />}
       </main>

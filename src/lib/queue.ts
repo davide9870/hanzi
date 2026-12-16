@@ -1,15 +1,15 @@
 /** Coda di studio e statistiche dei mazzi. Solo logica, nessuna interfaccia. */
 import type { Deck, Word } from "../data/types";
-import { dayKey, type ProgressStore } from "../store/progress";
-
-export const NEW_PER_DAY = 20;
+import type { CardKind, ProgressStore, Settings } from "../store/progress";
 
 export interface DeckRow {
   deck: Deck;
+  /** Mazzo attivo (le sue parole entrano nella coda di oggi). */
+  active: boolean;
   total: number;
   /** Parole da ripassare adesso. */
   due: number;
-  /** Parole nuove che entrano oggi (solo mazzi HSK). */
+  /** Parole nuove che entrano oggi. */
   newToday: number;
   /** Parole già iniziate. */
   started: number;
@@ -17,52 +17,84 @@ export interface DeckRow {
 
 export interface Plan {
   rows: DeckRow[];
+  /** Parole con almeno una carta (tra quelle richieste) in scadenza, le più scadute prima. */
   dueIds: string[];
+  /** Carte in scadenza una per una (parola + tipo di carta), le più scadute prima. */
+  dueCards: { word: string; card: CardKind }[];
   newIds: string[];
 }
 
+/** Mazzi attivi: quelli scelti, oppure tutti i mazzi HSK se non si è mai scelto. */
+export function isDeckActive(deck: Deck, settings: Pick<Settings, "activeDecks">): boolean {
+  return settings.activeDecks ? settings.activeDecks.includes(deck.id) : deck.kind === "hsk";
+}
+
+export interface PlanOptions {
+  /** Carte da considerare per i ripassi. Per ora solo il riconoscimento ha un esercizio. */
+  cards?: CardKind[];
+  /** Limite di parole nuove (predefinito: dalle impostazioni). */
+  newPerDay?: number;
+}
+
 /**
- * Ripassi = carte già iniziate con scadenza passata (le più scadute prima).
- * Parole nuove = le prime non iniziate dei mazzi HSK, in ordine di livello,
- * fino al limite giornaliero meno quelle già iniziate oggi.
+ * Ripassi = carte già iniziate con scadenza passata, dai mazzi attivi.
+ * Parole nuove = le prime non iniziate dei mazzi attivi, nell'ordine dei
+ * mazzi, fino al limite giornaliero meno quelle già iniziate oggi.
+ * Una parola che sta in più mazzi conta una volta sola: il progresso è
+ * della parola, non del mazzo.
  */
 export function buildPlan(
   decks: readonly Deck[],
   store: ProgressStore,
   now: number,
-  newPerDay = NEW_PER_DAY,
+  opts: PlanOptions = {},
 ): Plan {
-  let budget = Math.max(0, newPerDay - store.newIntroducedOn(dayKey(now)));
-  const dueSeen = new Set<string>();
+  const kinds = opts.cards ?? ["recognize"];
+  const settings = store.settings;
+  let budget = Math.max(0, (opts.newPerDay ?? settings.newPerDay) - store.newIntroducedOn(now));
+  const seenDue = new Set<string>();
+  const seenNew = new Set<string>();
+  const dueCards: Plan["dueCards"] = [];
   const newIds: string[] = [];
-  const dueIds: string[] = [];
   const rows: DeckRow[] = [];
+  const wordDue = new Map<string, number>();
 
   for (const deck of decks) {
+    const active = isDeckActive(deck, settings);
     let due = 0;
     let started = 0;
     let newToday = 0;
     for (const id of deck.words) {
-      const c = store.get(id);
-      if (c) {
-        started++;
-        if (c.due <= now) {
-          due++;
-          if (!dueSeen.has(id)) {
-            dueSeen.add(id);
-            dueIds.push(id);
-          }
+      if (store.get(id, "recognize")) started++;
+      let isDue = false;
+      for (const k of kinds) {
+        const c = store.get(id, k);
+        if (!c || c.due > now) continue;
+        isDue = true;
+        const key = `${id}|${k}`;
+        if (active && !seenDue.has(key)) {
+          seenDue.add(key);
+          dueCards.push({ word: id, card: k });
+          wordDue.set(id, Math.min(wordDue.get(id) ?? Infinity, c.due));
         }
-      } else if (deck.kind === "hsk" && budget > 0) {
-        budget--;
-        newToday++;
-        newIds.push(id);
+      }
+      if (isDue) due++;
+      if (!store.get(id, "recognize")) {
+        if (seenNew.has(id)) newToday++;
+        else if (active && budget > 0) {
+          budget--;
+          newToday++;
+          seenNew.add(id);
+          newIds.push(id);
+        }
       }
     }
-    rows.push({ deck, total: deck.words.length, due, newToday, started });
+    rows.push({ deck, active, total: deck.words.length, due, newToday, started });
   }
-  dueIds.sort((a, b) => store.get(a)!.due - store.get(b)!.due);
-  return { rows, dueIds, newIds };
+  const dueOf = (w: string, k: CardKind) => store.get(w, k)!.due;
+  dueCards.sort((a, b) => dueOf(a.word, a.card) - dueOf(b.word, b.card));
+  const dueIds = [...wordDue.keys()].sort((a, b) => wordDue.get(a)! - wordDue.get(b)!);
+  return { rows, dueIds, dueCards, newIds };
 }
 
 /** Sequenza della sessione: prima i ripassi, poi le parole nuove. */

@@ -1,5 +1,6 @@
 /** Implementazione per il browser: serve durante lo sviluppo (npm run dev). */
 import { speakChinese, speechAvailable } from "./speech";
+import { openDexieLog } from "./dexie-log";
 import type { Platform } from "./types";
 
 export const webPlatform: Platform = {
@@ -41,5 +42,9 @@ export const webPlatform: Platform = {
 
   requestMicrophone() {
     return navigator.mediaDevices.getUserMedia({ audio: true });
+  },
+  openEventLog() {
+    // IndexedDB della finestra: nell'app per Mac è salvato nella cartella dell'app.
+    return openDexieLog();
   },
 };

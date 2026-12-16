@@ -3,6 +3,7 @@
  * I plugin si caricano solo qui, così il browser non li scarica mai.
  */
 import { speakChinese, speechAvailable } from "./speech";
+import { openDexieLog } from "./dexie-log";
 import type { Platform } from "./types";
 
 export const tauriPlatform: Platform = {
@@ -38,5 +39,9 @@ export const tauriPlatform: Platform = {
     // WebKit di macOS mostra la richiesta di permesso del sistema;
     // il testo viene da NSMicrophoneUsageDescription (src-tauri/Info.plist).
     return navigator.mediaDevices.getUserMedia({ audio: true });
+  },
+  openEventLog() {
+    // IndexedDB della finestra: nell'app per Mac è salvato nella cartella dell'app.
+    return openDexieLog();
   },
 };

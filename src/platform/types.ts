@@ -5,9 +5,11 @@
  * e, più avanti, Android passa da qui. Il resto dell'interfaccia non
  * deve sapere su che piattaforma gira.
  *
- * L'archivio dei progressi si aggiungerà qui dopo la scelta tra
- * IndexedDB (Dexie) e SQLite (tauri-plugin-sql).
+ * Anche l'archivio dei progressi passa da qui (`openEventLog`): oggi è
+ * IndexedDB (Dexie) sia nel browser sia nell'app per Mac.
  */
+import type { EventLog } from "./eventlog";
+
 export interface Platform {
   /** Su cosa stiamo girando. */
   readonly kind: "web" | "tauri";
@@ -32,4 +34,7 @@ export interface Platform {
 
   /** Vero se la piattaforma ha una voce di sistema. */
   readonly canSpeak: boolean;
+
+  /** Apre l'archivio degli eventi dei progressi. */
+  openEventLog(): Promise<EventLog>;
 }
