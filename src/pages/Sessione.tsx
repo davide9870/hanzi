@@ -7,6 +7,8 @@ import type { Dataset, Word } from "../data/types";
 import { meaning, posLabel, type SessionItem } from "../lib/queue";
 import {
   accentSyllable,
+  accentedSyllables,
+  parsePinyin,
   checkPinyin,
   describeSyllable,
   GRADE_NAMES,
@@ -230,7 +232,6 @@ function Fronte({ word, deckName, onAnswer }: { word: Word; deckName: string; on
             type="text"
             value={text}
             onInput={(e) => setText((e.target as HTMLInputElement).value)}
-            placeholder="dong1 xi5"
             autocomplete="off"
             autocapitalize="off"
             spellcheck={false}
@@ -423,7 +424,7 @@ function Retro({
                       <div class="hanzi esempi__zh" lang="zh-CN">
                         {s.zh}
                       </div>
-                      {showPinyin && <div class="pinyin nota">{s.pinyin}</div>}
+                      {showPinyin && <SentencePinyin text={s.pinyin} />}
                       <div>{s.it ?? s.en}</div>
                       {s.it && s.en && <div class="nota piccola">{s.en}</div>}
                     </div>
@@ -495,6 +496,34 @@ function Banner({ phase }: { phase: Back }) {
           ))}
         </ul>
       )}
+    </div>
+  );
+}
+
+/** Pinyin di una frase con le sillabe colorate per tono; ciò che non si riesce a leggere resta nero. */
+function SentencePinyin({ text }: { text: string }) {
+  const parts = text.split(/([\p{L}\p{M}]+)/u);
+  return (
+    <div class="pinyin esempi__py">
+      {parts.map((part, i) => {
+        if (i % 2 === 0) return part;
+        try {
+          const syl = parsePinyin(part);
+          const txt = accentedSyllables(part);
+          if (syl.length === 0) return part;
+          return (
+            <span key={i}>
+              {syl.map((s, j) => (
+                <span key={j} class={`tono-${s.tone}`}>
+                  {txt[j]}
+                </span>
+              ))}
+            </span>
+          );
+        } catch {
+          return part;
+        }
+      })}
     </div>
   );
 }

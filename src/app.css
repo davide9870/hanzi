@@ -955,3 +955,7 @@ th button.link { margin-left: 10px; }
 .nota.avviso { color: var(--da-ripassare); }
 button.pericolo { color: var(--sillaba-sbagliata-testo); border-color: var(--sillaba-sbagliata-testo); }
 .azioni-fine { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--linea); }
+
+.esempi__py {
+  font-size: 15px;
+}
