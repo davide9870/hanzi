@@ -235,6 +235,7 @@ function Retro({
   onGrade: (g: Grade) => void;
 }) {
   const [selected, setSelected] = useState<Grade>(phase.suggested);
+  const [showPinyin, setShowPinyin] = useState(false);
   const intervals = store.previewIntervals(word.id);
 
   useEffect(() => {
@@ -356,6 +357,9 @@ function Retro({
             <section>
               <h2 class="titolo-riga">
                 Esempi
+                <button type="button" class="link" onClick={() => setShowPinyin((v) => !v)}>
+                  {showPinyin ? "Nascondi il pinyin" : "Mostra il pinyin"}
+                </button>
               </h2>
               <ul class="esempi">
                 {sentences.map((s) => (
@@ -367,7 +371,7 @@ function Retro({
                       <div class="hanzi esempi__zh" lang="zh-CN">
                         {s.zh}
                       </div>
-                      <SentencePinyin text={s.pinyin} />
+                      {showPinyin && <SentencePinyin text={s.pinyin} />}
                       <div>{s.it ?? s.en}</div>
                       {s.it && s.en && <div class="nota piccola">{s.en}</div>}
                     </div>
