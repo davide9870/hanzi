@@ -179,7 +179,6 @@ function Fronte({ word, deckName, onAnswer }: { word: Word; deckName: string; on
             type="text"
             value={text}
             onInput={(e) => setText((e.target as HTMLInputElement).value)}
-            placeholder="dong1 xi5"
             autocomplete="off"
             autocapitalize="off"
             spellcheck={false}
