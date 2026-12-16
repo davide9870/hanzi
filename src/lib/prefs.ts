@@ -20,3 +20,22 @@ export function saveWriteMode(mode: WriteMode): void {
     /* non è grave */
   }
 }
+
+const AUTO_KEY = "hanzi.backup.automatico";
+
+/** Backup automatico attivo? Di base sì. È una preferenza di questo dispositivo, non entra nei backup. */
+export function loadAutoBackup(): boolean {
+  try {
+    return globalThis.localStorage?.getItem(AUTO_KEY) !== "no";
+  } catch {
+    return true;
+  }
+}
+
+export function saveAutoBackup(on: boolean): void {
+  try {
+    globalThis.localStorage?.setItem(AUTO_KEY, on ? "si" : "no");
+  } catch {
+    /* non è grave */
+  }
+}

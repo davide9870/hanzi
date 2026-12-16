@@ -1,5 +1,5 @@
 /** Barra laterale delle schermate di navigazione. */
-import { platform } from "../platform";
+import type { BackupStatus } from "../store/backup-status";
 
 export type Section = "studia" | "mazzi" | "statistiche" | "dati" | "anteprima";
 
@@ -15,9 +15,11 @@ interface SidebarProps {
   onNavigate: (s: Section) => void;
   /** Numero di ripassi da fare, in rosso accanto a "Studia". */
   due?: number;
+  /** Stato del backup automatico, per la riga in fondo. */
+  backup?: BackupStatus | null;
 }
 
-export function Sidebar({ active, onNavigate, due = 0 }: SidebarProps) {
+export function Sidebar({ active, onNavigate, due = 0, backup = null }: SidebarProps) {
   const items = import.meta.env.DEV ? [...ITEMS, { id: "anteprima" as const, label: "Anteprima componenti" }] : ITEMS;
   return (
     <nav class="sidebar" aria-label="Sezioni">
@@ -43,8 +45,35 @@ export function Sidebar({ active, onNavigate, due = 0 }: SidebarProps) {
         ))}
       </ul>
       <div class="sidebar__footer nota">
-        <span class="dot" aria-hidden="true" /> {platform.kind === "tauri" ? "App per Mac" : "Nel browser"}
+        <BackupLine backup={backup} />
       </div>
     </nav>
+  );
+}
+
+function BackupLine({ backup }: { backup: BackupStatus | null }) {
+  if (!backup) return <span>Controllo il backup…</span>;
+  if (backup.error) {
+    return (
+      <>
+        <span class="dot dot--errore" aria-hidden="true" /> Backup non riuscito
+      </>
+    );
+  }
+  if (!backup.enabled) {
+    return (
+      <>
+        <span class="dot dot--spento" aria-hidden="true" /> Backup automatico spento
+      </>
+    );
+  }
+  const ok = backup.last !== null && new Date(backup.last).toDateString() === new Date().toDateString();
+  return (
+    <>
+      <span class={`dot ${ok ? "" : "dot--spento"}`} aria-hidden="true" />{" "}
+      {backup.last
+        ? `Backup ${ok ? "di oggi" : "del " + new Date(backup.last).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}, ${new Date(backup.last).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`
+        : "Nessun backup"}
+    </>
   );
 }
