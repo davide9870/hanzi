@@ -24,3 +24,11 @@ export function loadDataset(): Promise<Dataset> {
   })();
   return cache;
 }
+
+let similarCache: Promise<Record<string, string[]>> | null = null;
+
+/** Caratteri simili per forma o componenti (pipeline/simili.py), per "Scegli tra simili". */
+export function loadSimilar(): Promise<Record<string, string[]>> {
+  similarCache ??= getJson<Record<string, string[]>>("simili.json").catch(() => ({}));
+  return similarCache;
+}
