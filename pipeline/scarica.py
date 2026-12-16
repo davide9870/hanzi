@@ -66,6 +66,14 @@ FONTI = {
         "nome": "Tatoeba, elenco delle frasi con audio (autore e licenza)",
         "licenza": "licenza indicata per ogni registrazione",
     },
+    # Dump di Wiktionary (cinese) di kaikki.org: 1,2 GB. Serve solo per rifare
+    # pipeline/dati/wiktionary-ipa.json; si scarica con --kaikki.
+    "kaikki-chinese.jsonl": {
+        "url": "https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl",
+        "nome": "Wiktionary (cinese), dump di kaikki.org",
+        "licenza": "CC BY-SA 4.0",
+        "opzionale": True,
+    },
     "hanzi-writer-data.tgz": {
         "url": "https://registry.npmjs.org/hanzi-writer-data/-/hanzi-writer-data-2.0.1.tgz",
         "nome": "hanzi-writer-data 2.0.1 (numero di tratti)",
@@ -90,6 +98,7 @@ def scarica(url: str, dest) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--forza", action="store_true", help="riscarica anche i file presenti")
+    ap.add_argument("--kaikki", action="store_true", help="scarica anche il dump di Wiktionary (1,2 GB)")
     args = ap.parse_args()
 
     SOURCES.mkdir(exist_ok=True)
@@ -97,6 +106,8 @@ def main() -> None:
     registro = json.loads(reg_path.read_text()) if reg_path.exists() else {}
 
     for nome, info in FONTI.items():
+        if info.get("opzionale") and not args.kaikki:
+            continue
         dest = SOURCES / nome
         if dest.exists() and not args.forza and nome in registro:
             print(f"  già presente: {nome}")
@@ -104,7 +115,7 @@ def main() -> None:
         print(f"  scarico {nome} …", flush=True)
         sha = scarica(info["url"], dest)
         registro[nome] = {
-            **{k: v for k, v in info.items()},
+            **{k: v for k, v in info.items() if k != "opzionale"},
             "scaricato": dt.date.today().isoformat(),
             "byte": dest.stat().st_size,
             "sha256": sha,

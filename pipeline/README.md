@@ -27,6 +27,7 @@ Dalla cartella `pipeline/`, con l'ambiente attivo, in quest'ordine:
 | 3 | `python lessico.py` | pinyin, toni, caratteri e tratti di ogni parola | `build/lessico.json`, `report/letture.md` |
 | 4 | `python mazzi.py` | mazzi HSK 1–9 e di frequenza | `public/data/decks.json` |
 | 5 | `python frasi.py` | frasi d'esempio da Tatoeba | `build/frasi.json`, `report/frasi.md` |
+| 9 | `python wiktionary.py estrai` | (solo se serve rifare l'IPA; prima `scarica.py --kaikki`, 1,2 GB) IPA da Wiktionary per le nostre parole | `pipeline/dati/wiktionary-ipa.json` |
 | 8 | `python componi.py` | unisce tutto, controlla la coerenza | `public/data/*.json`, `report/riepilogo.md` |
 
 Le traduzioni italiane stanno in `traduzioni/parole_NNN.json` e `traduzioni/frasi_NNN.json`

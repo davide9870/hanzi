@@ -331,8 +331,16 @@ function Retro({
             <div class="foglio__pinyin">
               <Pinyin reading={shown} size={30} />
               {word.ipa && (
-                <div class="ipa" lang="und-fonipa" title="Trascrizione fonetica (IPA), derivata dal pinyin">
-                  [{word.ipa}]
+                <div
+                  class={word.ipa_status === "rules" ? "ipa ipa--regole" : "ipa"}
+                  title={
+                    word.ipa_status === "rules"
+                      ? "IPA calcolata dal pinyin con regole: Wiktionary non ha questa parola. Può non essere precisa."
+                      : "Trascrizione fonetica (IPA) da Wiktionary"
+                  }
+                >
+                  <span lang="und-fonipa">[{word.ipa}]</span>
+                  {word.ipa_status === "rules" && <span class="ipa__nota"> calcolata con regole</span>}
                 </div>
               )}
             </div>

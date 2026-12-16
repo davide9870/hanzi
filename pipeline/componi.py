@@ -117,6 +117,9 @@ def main():
          "version": versioni["tatoeba-cmn.tsv.bz2"]["scaricato"], "authors": autori_frasi},
         {"name": "Tatoeba, registrazioni audio", "license": "per registrazione",
          "url": "https://tatoeba.org", "authors": [{"user": u, "license": l} for u, l in autori_audio]},
+        {"name": "Wiktionary (IPA del mandarino), tramite il dump di kaikki.org", "license": "CC BY-SA 4.0",
+         "url": "https://kaikki.org/dictionary/Chinese/",
+         "version": versioni.get("kaikki-chinese.jsonl", {}).get("scaricato", "2026-10-30")},
         {"name": "hanzi-writer-data (Make Me a Hanzi)", "license": "Arphic Public License",
          "url": "https://github.com/chanind/hanzi-writer-data", "version": "2.0.1"},
     ]

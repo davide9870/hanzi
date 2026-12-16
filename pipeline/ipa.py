@@ -135,18 +135,35 @@ def ipa_frase(pinyin: str) -> str | None:
     return " ".join(out) if out else None
 
 
-def aggiungi_ipa(parole: list[dict], frasi: list[dict]) -> dict:
+def carica_wiktionary() -> dict:
+    """{id parola: {chiave pinyin: ipa}} da pipeline/dati/wiktionary-ipa.json (vuoto se manca)."""
+    from comune import PIPELINE, leggi_json
+    p = PIPELINE / "dati" / "wiktionary-ipa.json"
+    return leggi_json(p)["voci"] if p.exists() else {}
+
+
+def aggiungi_ipa(parole: list[dict], frasi: list[dict], wikt: dict | None = None) -> dict:
     """Scrive "ipa" e "ipa_status" in ogni parola e "ipa" in ogni frase. Ritorna un riepilogo.
 
-    ipa_status: "rules" = derivata dal pinyin con le regole di questo file (oggi vale per tutte;
-    il campo c'è perché una fonte con trascrizioni a mano potrà sostituirle una per una).
+    ipa_status: "wiktionary" = trascrizione a mano di Wiktionary per la lettura che mostriamo
+    (stesso pinyin); "rules" = calcolata dal pinyin con le regole di questo file, perché la
+    parola non ha voce, o la sua voce non ha quella lettura. Le frasi sono sempre a regole.
     """
+    from pinyin import chiave
+    if wikt is None:
+        wikt = carica_wiktionary()
     senza = []
+    n_w = 0
     for w in parole:
-        w["ipa"] = ipa_da_numeri(w["pinyin_num"])
-        w["ipa_status"] = "rules"
+        voce = wikt.get(w["id"], {}).get(chiave(parse_numeri(w["pinyin_num"])))
+        if voce:
+            w["ipa"], w["ipa_status"] = voce, "wiktionary"
+            n_w += 1
+        else:
+            w["ipa"], w["ipa_status"] = ipa_da_numeri(w["pinyin_num"]), "rules"
     for f in frasi:
         f["ipa"] = ipa_frase(f["pinyin"])
         if f["ipa"] is None:
             senza.append(f["id"])
-    return {"parole": len(parole), "frasi": len(frasi), "frasi_senza_ipa": senza}
+    return {"parole": len(parole), "da_wiktionary": n_w, "a_regole": len(parole) - n_w,
+            "frasi": len(frasi), "frasi_senza_ipa": senza}

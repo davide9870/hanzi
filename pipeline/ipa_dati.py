@@ -13,11 +13,11 @@ def main():
     r = aggiungi_ipa(w["words"], s["sentences"])
     scrivi_json(DATA / "words.json", w, compatto=True)
     scrivi_json(DATA / "sentences.json", s, compatto=True)
-    righe = ["# IPA", "", f"- Parole con IPA (da regole): {r['parole']}",
+    righe = ["# IPA", "", f"- Parole: {r['parole']}, IPA da Wiktionary: {r['da_wiktionary']}, a regole: {r['a_regole']}",
              f"- Frasi: {r['frasi']}, senza IPA: {len(r['frasi_senza_ipa'])}", ""]
     righe += [f"- {i}" for i in r["frasi_senza_ipa"][:100]]
     scrivi_report("ipa.md", "\n".join(righe) + "\n")
-    print(r["parole"], "parole;", r["frasi"], "frasi, senza IPA:", len(r["frasi_senza_ipa"]))
+    print(r["parole"], "parole (", r["da_wiktionary"], "da Wiktionary,", r["a_regole"], "a regole);", r["frasi"], "frasi, senza IPA:", len(r["frasi_senza_ipa"]))
 
 
 if __name__ == "__main__":

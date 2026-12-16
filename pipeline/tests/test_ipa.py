@@ -33,5 +33,31 @@ def test_dati_prodotti_coerenti():
     import json
     from comune import DATA
     w = json.loads((DATA / "words.json").read_text())["words"]
-    assert all(x["ipa"] and x["ipa_status"] == "rules" for x in w)
+    assert all(x["ipa"] and x["ipa_status"] in ("wiktionary", "rules") for x in w)
     assert all(len(x["ipa"].replace("ɻ̩", "x").split()) >= 1 for x in w)
+
+
+def test_wiktionary_ha_la_precedenza_sulle_regole():
+    from ipa import aggiungi_ipa
+    parole = [{"id": "a", "pinyin_num": "ni3 hao3"}, {"id": "b", "pinyin_num": "ni3 hao3"},
+              {"id": "c", "pinyin_num": "wo3"}]
+    wikt = {"a": {"ni3 hao3": "ni²¹⁴⁻³⁵ xɑʊ̯²¹⁴"}, "c": {"wo1": "altra lettura"}}
+    r = aggiungi_ipa(parole, [], wikt)
+    assert (parole[0]["ipa"], parole[0]["ipa_status"]) == ("ni²¹⁴⁻³⁵ xɑʊ̯²¹⁴", "wiktionary")
+    assert parole[1]["ipa_status"] == "rules" and parole[1]["ipa"] == "ni˨˩˦ xɑʊ̯˨˩˦"
+    assert parole[2]["ipa_status"] == "rules"          # c'è una voce, ma per un'altra lettura
+    assert (r["da_wiktionary"], r["a_regole"]) == (1, 2)
+
+
+def test_estrai_da_voce_abbina_pinyin_e_ipa_per_posizione():
+    from wiktionary import estrai_da_voce
+    sc = ["Mandarin", "Standard-Chinese"]
+    voce = {"sounds": [
+        {"zh_pron": "fēicháng", "tags": sc + ["Pinyin"]},
+        {"zh_pron": "fēichang", "tags": sc + ["Pinyin", "toneless-final-syllable-variant"]},
+        {"ipa": "/a³⁵/", "tags": sc + ["Sinological-IPA"]},
+        {"ipa": "/a²/", "tags": sc + ["Sinological-IPA"]},
+        {"zh_pron": "ě", "tags": sc + ["rare", "Pinyin"]},
+        {"ipa": "/ɤ/", "tags": sc + ["rare", "Sinological-IPA"]},
+    ]}
+    assert estrai_da_voce(voce) == [("fēicháng", "a³⁵", 0), ("fēichang", "a²", 1)]

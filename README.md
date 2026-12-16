@@ -146,9 +146,11 @@ App per Mac di flashcard per imparare il cinese mandarino: parole dell'HSK 3.0 (
 ## Licenze
 
 - **Codice**: MIT (vedi `LICENSE`).
-- **Dati** in `public/data/`: CC BY-SA 4.0, perché derivano da fonti CC BY-SA (CC-CEDICT, wordfreq, lista HSK di bezlant). Le frasi di Tatoeba sono CC BY 2.0 FR; gli audio hanno la licenza indicata per ciascuno. L'elenco completo delle fonti è in `public/data/sources.json`.
+- **Dati** in `public/data/`: CC BY-SA 4.0, perché derivano da fonti CC BY-SA (CC-CEDICT, wordfreq, lista HSK di bezlant, Wiktionary per l'IPA). Le frasi di Tatoeba sono CC BY 2.0 FR; gli audio hanno la licenza indicata per ciascuno. L'elenco completo delle fonti è in `public/data/sources.json`.
 
 ## Pipeline dei dati
+
+**IPA**: per 11.659 parole su 11.822 viene da Wiktionary (dump di kaikki.org, CC BY-SA 4.0), per le altre 163 è calcolata dal pinyin con regole (`ipa_status: "rules"`) e nell'app è in rosso con la scritta "calcolata con regole". Il file piccolo `pipeline/dati/wiktionary-ipa.json` è in git; per rifarlo: `python scarica.py --kaikki && python wiktionary.py estrai && python ipa_dati.py`.
 
 Vedi [`pipeline/README.md`](pipeline/README.md).
 

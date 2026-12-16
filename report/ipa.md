@@ -1,6 +1,6 @@
 # IPA
 
-- Parole con IPA (da regole): 11822
+- Parole: 11822, IPA da Wiktionary: 11659, a regole: 163
 - Frasi: 17570, senza IPA: 2
 
 - t794017
