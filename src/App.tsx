@@ -50,6 +50,19 @@ export function App() {
     );
   }, []);
 
+  // ⌘, apre le impostazioni (nella pagina Dati), come in ogni app per Mac.
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (e.metaKey && e.key === ",") {
+        e.preventDefault();
+        setQueue(null);
+        setSection("dati");
+      }
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, []);
+
   if (error) return <p class="errore">Non riesco a caricare i dati: {error}</p>;
   if (!data || !store) return <p class="caricamento nota">Carico le parole…</p>;
 
