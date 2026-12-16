@@ -1,11 +1,10 @@
 /** Barra laterale delle schermate di navigazione. */
 import type { BackupStatus } from "../store/backup-status";
 
-export type Section = "studia" | "mazzi" | "statistiche" | "dati" | "anteprima";
+export type Section = "studia" | "statistiche" | "dati";
 
 const ITEMS: { id: Section; label: string }[] = [
   { id: "studia", label: "Studia" },
-  { id: "mazzi", label: "Mazzi" },
   { id: "statistiche", label: "Statistiche" },
   { id: "dati", label: "Dati e sincronizzazione" },
 ];
@@ -20,7 +19,6 @@ interface SidebarProps {
 }
 
 export function Sidebar({ active, onNavigate, due = 0, backup = null }: SidebarProps) {
-  const items = import.meta.env.DEV ? [...ITEMS, { id: "anteprima" as const, label: "Anteprima componenti" }] : ITEMS;
   return (
     <nav class="sidebar" aria-label="Sezioni">
       <div class="brand">
@@ -30,7 +28,7 @@ export function Sidebar({ active, onNavigate, due = 0, backup = null }: SidebarP
         <span class="brand__name">Hanzi</span>
       </div>
       <ul class="sidebar__items">
-        {items.map((item) => (
+        {ITEMS.map((item) => (
           <li key={item.id}>
             <button
               type="button"

@@ -1,4 +1,5 @@
 /** Vista Mazzi: si attivano e si disattivano i mazzi che entrano nella coda di oggi. */
+import type { ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
 import type { Dataset } from "../data/types";
 import { isDeckActive, type DeckRow } from "../lib/queue";
@@ -13,6 +14,8 @@ interface MazziProps {
   onChange: () => void;
   /** Chiamata dopo una modifica ai mazzi o alle parole custom: va aggiornato anche il dataset. */
   onCustomChange: () => void;
+  /** Parte alta della pagina (Studia), sopra i mazzi. */
+  header?: ComponentChildren;
 }
 
 const n = (v: number) => v.toLocaleString("it-IT");
@@ -21,7 +24,7 @@ function pct(r: DeckRow) {
   return r.total ? Math.round((r.started / r.total) * 100) : 0;
 }
 
-export function Mazzi({ data, rows, store, onChange, onCustomChange }: MazziProps) {
+export function Mazzi({ data, rows, store, onChange, onCustomChange, header }: MazziProps) {
   /** null = elenco; "new" = mazzo nuovo; altrimenti l'id del mazzo in modifica. */
   const [editing, setEditing] = useState<string | null>(null);
 
@@ -81,6 +84,8 @@ export function Mazzi({ data, rows, store, onChange, onCustomChange }: MazziProp
             <tr>
               <th>Mazzo</th>
               <th class="r">Parole</th>
+              <th class="r">Ripassi</th>
+              <th class="r">Nuove</th>
               <th colSpan={2}>Iniziate</th>
               <th class="r">Attivo</th>
             </tr>
@@ -97,6 +102,8 @@ export function Mazzi({ data, rows, store, onChange, onCustomChange }: MazziProp
                   )}
                 </th>
                 <td class="r num">{n(r.total)}</td>
+                <td class="r num">{r.active ? n(r.due) : "–"}</td>
+                <td class="r num">{r.active ? n(r.newToday) : "–"}</td>
                 <td class="barra-cella">
                   <div class="barra" role="img" aria-label={`${pct(r)}% iniziate`}>
                     <div style={{ width: `${pct(r)}%` }} />
@@ -124,10 +131,11 @@ export function Mazzi({ data, rows, store, onChange, onCustomChange }: MazziProp
 
   return (
     <div class="page">
-      <h1>Mazzi</h1>
+      {header}
+      <h2>Mazzi</h2>
       <p class="nota">
         Le parole dei mazzi attivi entrano nella coda di oggi. Il progresso è della parola, non del mazzo: una parola che sta
-        in più mazzi si studia una volta sola.
+        in più mazzi si studia una volta sola. HSK 7, 8 e 9 sono un'unica lista ufficiale, divisa in tre parti per frequenza. Al giorno entrano al massimo {store.settings.newPerDay} parole nuove.
       </p>
       {group("hsk", "HSK 3.0", "lista 2026, parole nuove per livello")}
       {group("freq", "Per frequenza", "da wordfreq, 500 parole per mazzo")}

@@ -11,7 +11,6 @@ import { Mazzi } from "./pages/Mazzi";
 import { Statistiche } from "./pages/Statistiche";
 import { Sessione } from "./pages/Sessione";
 import { Studia } from "./pages/Studia";
-import { Preview } from "./pages/Preview";
 import { applyTranslations, flushOnHide, openStore } from "./store";
 import { refreshBackup, type BackupStatus } from "./store/backup-status";
 import type { EventStore } from "./store/progress";
@@ -95,14 +94,24 @@ export function App() {
     <div class="shell">
       <Sidebar active={section} onNavigate={setSection} due={plan.dueCards.length} backup={backup} />
       <main class="content">
-        {section === "studia" && <Studia data={data} plan={plan} store={store} onMoreNew={(n) => setExtraNew((x) => x + n)} onStart={(mode: ExerciseMode) => setQueue(sessionItems(plan, mode))} />}
-        {section === "mazzi" && <Mazzi
+        {section === "studia" && (
+          <Mazzi
             data={data}
             rows={plan.rows}
             store={store}
             onChange={() => setTick((t) => t + 1)}
             onCustomChange={() => refreshCustom(data, store)}
-          />}
+            header={
+              <Studia
+                data={data}
+                plan={plan}
+                store={store}
+                onMoreNew={(n) => setExtraNew((x) => x + n)}
+                onStart={(mode: ExerciseMode) => setQueue(sessionItems(plan, mode))}
+              />
+            }
+          />
+        )}
         {section === "statistiche" && (
           <Statistiche
             rows={plan.rows}
@@ -113,7 +122,6 @@ export function App() {
         {section === "dati" && (
           <Dati store={store} backup={backup} onBackup={setBackup} onChange={() => refreshCustom(data, store)} />
         )}
-        {section === "anteprima" && <Preview />}
       </main>
     </div>
   );
