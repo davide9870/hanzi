@@ -76,3 +76,17 @@ Vedi [`pipeline/README.md`](pipeline/README.md).
 - L'audio usa la voce cinese di sistema (`speechSynthesis`, zh-CN).
 - **Provvisorio**: i progressi stanno solo in memoria (`src/store/progress.ts`) e gli intervalli dei voti sono finti. Si sostituiscono quando si sceglie l'archivio (IndexedDB o SQLite) e si collega ts-fsrs.
 - Pronuncia (Registra/Riascoltati) e Ordine dei tratti sono segnaposto disattivati.
+
+## Scrivi il carattere (fase 3, parte 2)
+
+Esercizio «pinyin + italiano → carattere», con tre modi (l'app ricorda l'ultimo):
+
+- **Disegna**: quiz tratto per tratto con Hanzi Writer. I dati dei tratti stanno in `public/data/strokes/`
+  (solo i caratteri che servono; si rigenerano con `node scripts/copia-tratti.mjs` dopo aver aggiornato le parole).
+- **Scegli tra simili**: sei parole; le sbagliate hanno caratteri simili per forma o componenti. L'elenco dei simili
+  (`public/data/simili.json`) si rigenera con `python pipeline/simili.py` (usa la scomposizione di Make Me a Hanzi).
+- **Tastiera cinese**: si scrive con la tastiera cinese del sistema.
+
+Voto proposto: senza aiuti → Bene; suggerimenti o tratti sbagliati → Difficile; soluzione mostrata o scelta sbagliata → Di nuovo.
+Le risposte si salvano come eventi con carta `write` (campo `write`: `clean`, `helped`, `failed`).
+La logica sta in `src/lib/scrivi.ts` (test in `tests/scrivi.test.ts`).

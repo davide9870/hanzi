@@ -3,7 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import { Sidebar, type Section } from "./components/Sidebar";
 import { loadDataset } from "./data/load";
 import type { Dataset } from "./data/types";
-import { buildPlan, sessionQueue, type Plan } from "./lib/queue";
+import { buildPlan, sessionItems, type ExerciseMode, type Plan, type SessionItem } from "./lib/queue";
 import { Segnaposto } from "./pages/Segnaposto";
 import { Sessione } from "./pages/Sessione";
 import { Studia } from "./pages/Studia";
@@ -16,7 +16,7 @@ export function App() {
   const [store, setStore] = useState<EventStore | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [section, setSection] = useState<Section>("studia");
-  const [queue, setQueue] = useState<string[] | null>(null);
+  const [queue, setQueue] = useState<SessionItem[] | null>(null);
   // Cambia a ogni ripasso: obbliga a ricalcolare la coda di oggi.
   const [tick, setTick] = useState(0);
 
@@ -51,13 +51,13 @@ export function App() {
     );
   }
 
-  const plan: Plan = buildPlan(data.decks, store, Date.now()); // tick forza il ricalcolo
+  const plan: Plan = buildPlan(data.decks, store, Date.now(), { cards: ["recognize", "write"] }); // tick forza il ricalcolo
   void tick;
   return (
     <div class="shell">
-      <Sidebar active={section} onNavigate={setSection} due={plan.dueIds.length} />
+      <Sidebar active={section} onNavigate={setSection} due={plan.dueCards.length} />
       <main class="content">
-        {section === "studia" && <Studia data={data} plan={plan} store={store} onStart={() => setQueue(sessionQueue(plan))} />}
+        {section === "studia" && <Studia data={data} plan={plan} store={store} onStart={(mode: ExerciseMode) => setQueue(sessionItems(plan, mode))} />}
         {section === "mazzi" && <Segnaposto titolo="Mazzi" testo="L'elenco dei mazzi arriva nella prossima parte della fase 2." />}
         {section === "statistiche" && <Segnaposto titolo="Statistiche" testo="Le statistiche arrivano nella fase 5." />}
         {section === "dati" && <Segnaposto titolo="Dati e sincronizzazione" testo="Backup e ripristino arrivano nella fase 5." />}

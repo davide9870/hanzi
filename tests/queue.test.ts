@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Deck, Word } from "../src/data/types";
-import { buildPlan, estimateMinutes, isDeckActive, meaning, sessionQueue } from "../src/lib/queue";
+import { buildPlan, estimateMinutes, isDeckActive, meaning, sessionItems, sessionQueue } from "../src/lib/queue";
 import { formatInterval } from "../src/store/progress";
 import { DAY, memStore, MIN, NOW } from "./helpers";
 
@@ -99,5 +99,34 @@ describe("testi", () => {
   it("mostra l'inglese se manca l'italiano", () => {
     const w = { it: null, it_status: null, en: ["thing", "stuff"] } as unknown as Word;
     expect(meaning(w)).toEqual({ text: "thing; stuff", lang: "en", machine: false });
+  });
+});
+
+describe("sessionItems", () => {
+  const plan = {
+    rows: [],
+    dueIds: ["a", "b"],
+    dueCards: [
+      { word: "a", card: "recognize" as const },
+      { word: "a", card: "write" as const },
+      { word: "b", card: "recognize" as const },
+    ],
+    newIds: ["n"],
+  };
+  it("riconosci: ripassi del riconoscimento e nuove", () => {
+    expect(sessionItems(plan, "recognize")).toEqual([
+      { word: "a", card: "recognize" },
+      { word: "b", card: "recognize" },
+      { word: "n", card: "recognize" },
+    ]);
+  });
+  it("scrivi: solo le carte scrittura in scadenza", () => {
+    expect(sessionItems(plan, "write")).toEqual([{ word: "a", card: "write" }]);
+  });
+  it("alterna: prima la scrittura di una parola, poi il suo riconoscimento", () => {
+    const items = sessionItems(plan, "mix");
+    expect(items).toHaveLength(4);
+    expect(items[0]).toEqual({ word: "a", card: "write" });
+    expect(items.findIndex((i) => i.word === "a" && i.card === "recognize")).toBeGreaterThan(0);
   });
 });
