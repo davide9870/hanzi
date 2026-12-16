@@ -22,6 +22,8 @@
     "@tauri-apps/plugin-dialog": "^2.9.0",
     "@tauri-apps/plugin-fs": "^2.8.0",
     "dexie": "^4.4.7",
+    "hanzi-writer": "^3.7.3",
+    "hanzi-writer-data": "^2.0.1",
     "preact": "^10.29.8",
     "ts-fsrs": "^5.4.2"
   },
