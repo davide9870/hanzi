@@ -102,6 +102,32 @@ export function sessionQueue(plan: Plan): string[] {
   return [...plan.dueIds, ...plan.newIds];
 }
 
+/** Che esercizio si fa: uno solo dei due, oppure alternati. */
+export type ExerciseMode = "recognize" | "write" | "mix";
+
+/** Una carta da studiare in sessione. */
+export interface SessionItem {
+  word: string;
+  card: CardKind;
+}
+
+/**
+ * Carte della sessione per l'esercizio scelto.
+ * - Riconosci il pinyin: ripassi del riconoscimento, poi le parole nuove.
+ * - Scrivi il carattere: solo le carte scrittura in scadenza (si sbloccano
+ *   dopo il primo ripasso riuscito del riconoscimento).
+ * - Alterna: prima le carte scrittura, poi il riconoscimento e le nuove. Così
+ *   si prova a scrivere un carattere prima di rivederlo nell'altro esercizio.
+ * `plan` va costruito con entrambe le carte (`cards: ["recognize", "write"]`).
+ */
+export function sessionItems(plan: Plan, mode: ExerciseMode): SessionItem[] {
+  const due = (k: CardKind) => plan.dueCards.filter((c) => c.card === k).map((c) => ({ word: c.word, card: k }));
+  const fresh = plan.newIds.map((word) => ({ word, card: "recognize" as const }));
+  if (mode === "write") return due("write");
+  if (mode === "recognize") return [...due("recognize"), ...fresh];
+  return [...due("write"), ...due("recognize"), ...fresh];
+}
+
 /** Stima grossolana: circa 20 secondi a carta. */
 export function estimateMinutes(cards: number): number {
   return Math.max(1, Math.round((cards * 20) / 60));
