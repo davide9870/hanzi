@@ -994,3 +994,8 @@ button.pericolo { color: var(--sillaba-sbagliata-testo); border-color: var(--sil
 .colonne--pari th[scope="row"] { white-space: nowrap; }
 .colonne--pari .barra-cella { width: 40px; }
 .colonne--pari td { padding-left: 6px; padding-right: 6px; }
+
+/* Trascrizione fonetica (IPA): sotto il pinyin, più discreta */
+.ipa { font-family: var(--font-pinyin); color: var(--grigio); font-size: 17px; margin-top: 2px; letter-spacing: 0.01em; }
+.esempi__ipa { font-size: 14px; }
+.foglio__pinyin { display: flex; flex-direction: column; }

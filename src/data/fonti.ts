@@ -20,6 +20,15 @@ export const EXTRA_SOURCES: Attribution[] = [
     note: "Usato per l'ordine dei tratti (tramite hanzi-writer-data) e per i caratteri simili.",
   },
   {
+    name: "Trascrizione fonetica IPA",
+    license: "regole scritte da noi (nessun dato copiato)",
+    url: "https://en.wikipedia.org/wiki/Standard_Chinese_phonology",
+    note:
+      "L'IPA non viene da un dizionario: è calcolata dal pinyin con le regole di Wikipedia (Pinyin; Standard Chinese phonology), " +
+      "la stessa convenzione di Wiktionary. Mostra la sillaba letta da sola, con le lettere di tono di Chao (˥ ˧˥ ˨˩˦ ˥˩); " +
+      "il tono neutro non ha lettere. Non applica i cambi di tono del parlato (per esempio 3+3 → 2+3). Il codice è in pipeline/ipa.py.",
+  },
+  {
     name: "Hanzi Writer",
     license: "MIT",
     url: "https://hanziwriter.org",

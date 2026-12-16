@@ -328,7 +328,14 @@ function Retro({
             {word.simp}
           </div>
           <div class="foglio__lettura">
-            <Pinyin reading={shown} size={30} />
+            <div class="foglio__pinyin">
+              <Pinyin reading={shown} size={30} />
+              {word.ipa && (
+                <div class="ipa" lang="und-fonipa" title="Trascrizione fonetica (IPA), derivata dal pinyin">
+                  [{word.ipa}]
+                </div>
+              )}
+            </div>
             <span class="foglio__audio">
               <button type="button" class="tondo" aria-label="Ascolta" onClick={() => void platform.speak(word.simp)}>
                 ▶
@@ -411,7 +418,7 @@ function Retro({
               <h2 class="titolo-riga">
                 Esempi
                 <button type="button" class="link" onClick={() => setShowPinyin((v) => !v)}>
-                  {showPinyin ? "Nascondi il pinyin" : "Mostra il pinyin"}
+                  {showPinyin ? "Nascondi pinyin e IPA" : "Mostra pinyin e IPA"}
                 </button>
               </h2>
               <ul class="esempi">
@@ -425,6 +432,11 @@ function Retro({
                         {s.zh}
                       </div>
                       {showPinyin && <SentencePinyin text={s.pinyin} />}
+                      {showPinyin && s.ipa && (
+                        <div class="ipa esempi__ipa" lang="und-fonipa">
+                          [{s.ipa}]
+                        </div>
+                      )}
                       <div>{s.it ?? s.en}</div>
                       {s.it && s.en && <div class="nota piccola">{s.en}</div>}
                     </div>

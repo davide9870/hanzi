@@ -10,6 +10,7 @@ import sys
 from collections import Counter
 
 from comune import BUILD, DATA, PIPELINE, SOURCES, leggi_json, scrivi_json, scrivi_report
+from ipa import aggiungi_ipa
 from pinyin import parse_numeri, unisci_accenti
 
 TRADUZIONI = PIPELINE / "traduzioni"
@@ -89,6 +90,7 @@ def main():
         for s in w["sentences"]:
             if s not in id_frasi:
                 errori.append(f"{w['id']}: frase assente {s}")
+    riepilogo_ipa = aggiungi_ipa(parole, frasi_out)
     persi = registro_id(parole)
     errori += [f"id sparito rispetto al registro: {i}" for i in persi]
 
