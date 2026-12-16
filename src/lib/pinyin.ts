@@ -151,22 +151,32 @@ function segmentations(s: string, limit = 64): string[][] {
   return out.sort((a, b) => vowelStarts(a) - vowelStarts(b));
 }
 
+/** Sillaba con l'indicazione se il tono è stato scritto (accento o numero) o assunto neutro. */
+interface Detailed {
+  syllable: Syllable;
+  explicit: boolean;
+}
+
 /** Applica una divisione in sillabe a un pezzo, recuperando i toni. */
-function toSyllables(chunk: Chunk, parts: string[]): Syllable[] {
-  const result: Syllable[] = [];
+function toSyllables(chunk: Chunk, parts: string[]): Detailed[] {
+  const result: Detailed[] = [];
   let pos = 0;
   parts.forEach((part, i) => {
     const letters = chunk.letters.slice(pos, pos + part.length);
     pos += part.length;
     let tone: Tone = letters.find((l) => l.tone !== null)?.tone ?? 5;
-    if (i === parts.length - 1 && chunk.digitTone !== null) tone = chunk.digitTone;
-    result.push({ syl: canonical(part) ?? part, tone });
+    let explicit = letters.some((l) => l.tone !== null);
+    if (i === parts.length - 1 && chunk.digitTone !== null) {
+      tone = chunk.digitTone;
+      explicit = true;
+    }
+    result.push({ syllable: { syl: canonical(part) ?? part, tone }, explicit });
   });
   return result;
 }
 
 /** Possibili divisioni di ogni pezzo; un pezzo non divisibile resta una "sillaba" non valida. */
-function chunkOptions(chunk: Chunk): Syllable[][] {
+function chunkOptions(chunk: Chunk): Detailed[][] {
   const s = chunk.letters.map((l) => l.ch).join("");
   const segs = segmentations(s);
   if (segs.length === 0) return [toSyllables(chunk, [s])];
@@ -175,6 +185,11 @@ function chunkOptions(chunk: Chunk): Syllable[][] {
 
 /** Legge un testo in pinyin e lo divide in sillabe con tono, nel modo più probabile. */
 export function parsePinyin(input: string): Syllable[] {
+  return toChunks(input).flatMap((c) => chunkOptions(c)[0].map((d) => d.syllable));
+}
+
+/** Come `parsePinyin`, ma dice per ogni sillaba se il tono era scritto oppure assunto neutro. */
+export function parsePinyinDetailed(input: string): { syllable: Syllable; explicit: boolean }[] {
   return toChunks(input).flatMap((c) => chunkOptions(c)[0]);
 }
 
@@ -191,7 +206,7 @@ function parseAlternatives(input: string, limit = 256): Syllable[][] {
     for (const combo of combos) {
       for (const opt of opts) {
         if (next.length >= limit) break;
-        next.push([...combo, ...opt]);
+        next.push([...combo, ...opt.map((d) => d.syllable)]);
       }
     }
     combos = next;

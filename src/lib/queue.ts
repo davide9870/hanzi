@@ -34,6 +34,8 @@ export interface PlanOptions {
   cards?: CardKind[];
   /** Limite di parole nuove (predefinito: dalle impostazioni). */
   newPerDay?: number;
+  /** Parole senza esercizio di scrittura (mancano i dati dei tratti): la loro carta scrittura non entra in coda. */
+  skipWrite?: (word: string) => boolean;
 }
 
 /**
@@ -68,6 +70,7 @@ export function buildPlan(
       if (store.get(id, "recognize")) started++;
       let isDue = false;
       for (const k of kinds) {
+        if (k === "write" && opts.skipWrite?.(id)) continue;
         const c = store.get(id, k);
         if (!c || c.due > now) continue;
         isDue = true;

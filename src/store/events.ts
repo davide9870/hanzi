@@ -79,13 +79,50 @@ export interface SettingEvent<K extends keyof Settings = keyof Settings> extends
   value: Settings[K];
 }
 
-export type ProgressEvent = ReviewEvent | TranslationEvent | SettingEvent;
+/** Prefissi degli id dei mazzi e delle parole creati a mano (non si scontrano con gli id dei dati). */
+export const CUSTOM_DECK_PREFIX = "custom-deck-";
+export const CUSTOM_WORD_PREFIX = "custom-w-";
+
+/**
+ * Un mazzo creato a mano. L'evento porta lo stato intero del mazzo (nome ed
+ * elenco ordinato delle parole): per ogni mazzo vale l'ultimo evento.
+ * `deleted` toglie il mazzo (le parole e i progressi restano).
+ */
+export interface DeckEvent extends Base {
+  type: "deck";
+  /** Id del mazzo (custom-deck-…). */
+  deck: string;
+  name: string;
+  /** Id delle parole: dei dati (es. "白天") o custom (custom-w-…). */
+  words: string[];
+  deleted: boolean;
+}
+
+/**
+ * Una parola inserita a mano. Per ogni parola vale l'ultimo evento.
+ * Il pinyin è in forma numerica ("ni3 hao3"). Il progresso appartiene alla
+ * parola (id), quindi è lo stesso in tutti i mazzi che la contengono.
+ */
+export interface CustomWordEvent extends Base {
+  type: "customWord";
+  /** Id della parola (custom-w-…). */
+  word: string;
+  simp: string;
+  pinyin: string;
+  it: string;
+  en: string;
+  deleted: boolean;
+}
+
+export type ProgressEvent = ReviewEvent | TranslationEvent | SettingEvent | DeckEvent | CustomWordEvent;
 
 /** Distribuzione: tutto quello che serve a un evento tranne id, dispositivo e ora. */
 export type EventInput =
   | Omit<ReviewEvent, keyof Base>
   | Omit<TranslationEvent, keyof Base>
-  | Omit<SettingEvent, keyof Base>;
+  | Omit<SettingEvent, keyof Base>
+  | Omit<DeckEvent, keyof Base>
+  | Omit<CustomWordEvent, keyof Base>;
 
 /** Ordine canonico degli eventi: per ora, poi per id (così l'ordine è lo stesso su ogni dispositivo). */
 export function compareEvents(a: Pick<Base, "at" | "id">, b: Pick<Base, "at" | "id">): number {
@@ -149,6 +186,18 @@ export function invalidReason(x: unknown): string | null {
     case "translation":
       if (typeof e.word !== "string" || !e.word) return "parola mancante";
       if (typeof e.it !== "string") return "traduzione non valida";
+      return null;
+    case "deck":
+      if (typeof e.deck !== "string" || !e.deck.startsWith(CUSTOM_DECK_PREFIX)) return "id del mazzo non valido";
+      if (typeof e.name !== "string") return "nome del mazzo non valido";
+      if (!Array.isArray(e.words) || !e.words.every((w) => typeof w === "string" && w)) return "parole del mazzo non valide";
+      if (typeof e.deleted !== "boolean") return "stato del mazzo non valido";
+      return null;
+    case "customWord":
+      if (typeof e.word !== "string" || !e.word.startsWith(CUSTOM_WORD_PREFIX)) return "id della parola non valido";
+      if (typeof e.simp !== "string" || typeof e.pinyin !== "string") return "parola non valida";
+      if (typeof e.it !== "string" || typeof e.en !== "string") return "significato non valido";
+      if (typeof e.deleted !== "boolean") return "stato della parola non valido";
       return null;
     case "setting":
       if (e.key === "retention") {
