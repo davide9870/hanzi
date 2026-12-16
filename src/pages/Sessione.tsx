@@ -4,7 +4,7 @@ import { MizigeWord } from "../components/Mizige";
 import { Pinyin } from "../components/Pinyin";
 import { ToneMark } from "../components/ToneMark";
 import type { Dataset, Word } from "../data/types";
-import { meaning, posLabel } from "../lib/queue";
+import { meaning, posLabel, type SessionItem } from "../lib/queue";
 import {
   accentSyllable,
   checkPinyin,
@@ -16,28 +16,36 @@ import {
   type Grade,
 } from "../lib/pinyin";
 import { platform } from "../platform";
-import { formatInterval, type ProgressStore } from "../store/progress";
+import { formatInterval, type CardKind, type ProgressStore } from "../store/progress";
+import type { WriteOutcome } from "../store/events";
+import { StrokeOrder } from "../components/Tratti";
+import { suggestWriteGrade } from "../lib/scrivi";
+import { ScriviFronte, type WriteAnswer } from "./ScriviFronte";
 
 interface Props {
   data: Dataset;
-  queue: string[];
+  queue: SessionItem[];
   store: ProgressStore;
   onExit: () => void;
 }
 
 type Phase =
   | { kind: "front" }
-  | { kind: "back"; result: CheckResult | null; answer: string; suggested: Grade; ms: number };
+  | { kind: "back"; card: "recognize"; result: CheckResult | null; answer: string; suggested: Grade; ms: number }
+  | { kind: "back"; card: "write"; outcome: WriteOutcome; detail: string; suggested: Grade; ms: number };
+
+type Back = Exclude<Phase, { kind: "front" }>;
 
 export function Sessione({ data, queue: initial, store, onExit }: Props) {
   // La coda può allungarsi: un "Di nuovo" rimette la carta in fondo (una volta sola).
   const [queue, setQueue] = useState(initial);
   const [pos, setPos] = useState(0);
   const [phase, setPhase] = useState<Phase>({ kind: "front" });
-  const [stats, setStats] = useState({ correct: 0, tone: 0, wrong: 0 });
+  const [stats, setStats] = useState({ correct: 0, tone: 0, helped: 0, wrong: 0 });
   const shownAt = useRef(Date.now());
 
-  const word = pos < queue.length ? data.words.get(queue[pos]) : undefined;
+  const item = pos < queue.length ? queue[pos] : undefined;
+  const word = item ? data.words.get(item.word) : undefined;
 
   useEffect(() => {
     shownAt.current = Date.now();
@@ -45,15 +53,29 @@ export function Sessione({ data, queue: initial, store, onExit }: Props) {
   }, [pos]);
 
   function grade(g: Grade) {
-    if (!word || phase.kind !== "back") return;
-    const outcome = phase.result?.outcome ?? "unknown";
-    store.review({ word: word.id, card: "recognize", grade: g, pinyin: outcome, ms: phase.ms });
-    setStats((s) => ({
-      correct: s.correct + (outcome === "correct" ? 1 : 0),
-      tone: s.tone + (outcome === "tone" ? 1 : 0),
-      wrong: s.wrong + (outcome === "wrong" || outcome === "unknown" ? 1 : 0),
-    }));
-    if (g === 1 && !queue.slice(pos + 1).includes(word.id)) setQueue((q) => [...q, word.id]);
+    if (!word || !item || phase.kind !== "back") return;
+    if (phase.card === "recognize") {
+      const outcome = phase.result?.outcome ?? "unknown";
+      store.review({ word: word.id, card: "recognize", grade: g, pinyin: outcome, ms: phase.ms });
+      setStats((s) => ({
+        ...s,
+        correct: s.correct + (outcome === "correct" ? 1 : 0),
+        tone: s.tone + (outcome === "tone" ? 1 : 0),
+        wrong: s.wrong + (outcome === "wrong" || outcome === "unknown" ? 1 : 0),
+      }));
+    } else {
+      store.review({ word: word.id, card: "write", grade: g, write: phase.outcome, ms: phase.ms });
+      setStats((s) => ({
+        ...s,
+        correct: s.correct + (phase.outcome === "clean" ? 1 : 0),
+        helped: s.helped + (phase.outcome === "helped" ? 1 : 0),
+        wrong: s.wrong + (phase.outcome === "failed" ? 1 : 0),
+      }));
+    }
+    // "Di nuovo": la carta torna in fondo alla coda (una volta sola).
+    if (g === 1 && !queue.slice(pos + 1).some((q) => q.word === item.word && q.card === item.card)) {
+      setQueue((q) => [...q, item]);
+    }
     setPos((p) => p + 1);
   }
 
@@ -77,15 +99,20 @@ export function Sessione({ data, queue: initial, store, onExit }: Props) {
   );
 
   if (!word) {
-    const n = stats.correct + stats.tone + stats.wrong;
+    const n = stats.correct + stats.tone + stats.helped + stats.wrong;
+    const parts = [
+      `${stats.correct} giuste`,
+      stats.tone ? `${stats.tone} con il tono sbagliato` : "",
+      stats.helped ? `${stats.helped} con qualche aiuto` : "",
+      `${stats.wrong} da rivedere`,
+    ].filter(Boolean);
     return (
       <div class="sessione">
         {header}
         <main class="sessione__centro fine">
           <h1>Sessione finita</h1>
           <p>
-            Hai ripassato {n} {n === 1 ? "carta" : "carte"}: {stats.correct} giuste, {stats.tone} con il tono sbagliato,{" "}
-            {stats.wrong} da rivedere.
+            Hai ripassato {n} {n === 1 ? "carta" : "carte"}: {parts.join(", ")}.
           </p>
           <button type="button" class="primario" onClick={onExit} autoFocus>
             Torna a Studia
@@ -98,7 +125,23 @@ export function Sessione({ data, queue: initial, store, onExit }: Props) {
   return (
     <div class="sessione">
       {header}
-      {phase.kind === "front" ? (
+      {phase.kind === "front" && item!.card === "write" ? (
+        <ScriviFronte
+          key={`s${pos}`}
+          word={word}
+          data={data}
+          onAnswer={(a: WriteAnswer) =>
+            setPhase({
+              kind: "back",
+              card: "write",
+              outcome: a.outcome,
+              detail: a.detail,
+              suggested: suggestWriteGrade(a.outcome),
+              ms: Date.now() - shownAt.current,
+            })
+          }
+        />
+      ) : phase.kind === "front" ? (
         <Fronte
           key={`f${pos}`}
           word={word}
@@ -108,6 +151,7 @@ export function Sessione({ data, queue: initial, store, onExit }: Props) {
             const ms = Date.now() - shownAt.current;
             setPhase({
               kind: "back",
+              card: "recognize",
               result,
               answer,
               suggested: suggestGrade(result?.outcome ?? "unknown", ms),
@@ -231,12 +275,13 @@ function Retro({
   word: Word;
   data: Dataset;
   store: ProgressStore;
-  phase: Extract<Phase, { kind: "back" }>;
+  phase: Back;
   onGrade: (g: Grade) => void;
 }) {
   const [selected, setSelected] = useState<Grade>(phase.suggested);
   const [showPinyin, setShowPinyin] = useState(false);
-  const intervals = store.previewIntervals(word.id);
+  const intervals = store.previewIntervals(word.id, phase.card as CardKind);
+  const [showStrokes, setShowStrokes] = useState(false);
 
   useEffect(() => {
     // Si ascolta la parola appena girata la carta (se c'è una voce).
@@ -314,10 +359,11 @@ function Retro({
             <div class="caratteri">
               <h3>
                 <span>I {word.chars.length > 2 ? `${word.chars.length} ` : "due "}caratteri</span>
-                <button type="button" disabled title="In arrivo">
+                <button type="button" onClick={() => setShowStrokes((v) => !v)} aria-expanded={showStrokes}>
                   Ordine dei tratti
                 </button>
               </h3>
+              {showStrokes && <StrokeOrder word={word.simp} onClose={() => setShowStrokes(false)} />}
               <ul>
                 {word.chars.map((c, i) => (
                   <li key={i}>
@@ -404,7 +450,19 @@ function Retro({
 }
 
 /** Riquadro con l'esito della verifica: cosa hai scritto e dove sta l'errore. */
-function Banner({ phase }: { phase: Extract<Phase, { kind: "back" }> }) {
+function Banner({ phase }: { phase: Back }) {
+  if (phase.card === "write") {
+    const cls = phase.outcome === "clean" ? "ok" : phase.outcome === "helped" ? "tone" : "wrong";
+    const title =
+      phase.outcome === "clean" ? "Giusto." : phase.outcome === "helped" ? "Giusto, ma con qualche aiuto." : "Da rivedere.";
+    return (
+      <div class={`banner banner--${cls}`}>
+        <div>
+          {title} <span class="nota-banner">{phase.detail}</span>
+        </div>
+      </div>
+    );
+  }
   const r = phase.result;
   if (!r) return <div class="banner banner--info">Non lo so: ecco la risposta.</div>;
   const cls = r.outcome === "correct" ? "ok" : r.outcome === "tone" ? "tone" : "wrong";

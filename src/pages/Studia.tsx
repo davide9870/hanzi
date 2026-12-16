@@ -1,13 +1,13 @@
 /** Schermata Studia: coda di oggi, scelta dell'esercizio, tabelle dei mazzi. */
 import type { Dataset } from "../data/types";
-import { estimateMinutes, sessionQueue, type DeckRow, type Plan } from "../lib/queue";
+import { estimateMinutes, sessionItems, type DeckRow, type ExerciseMode, type Plan } from "../lib/queue";
 import type { ProgressStore } from "../store/progress";
 
 interface StudiaProps {
   data: Dataset;
   plan: Plan;
   store: ProgressStore;
-  onStart: () => void;
+  onStart: (mode: ExerciseMode) => void;
 }
 
 function pct(r: DeckRow) {
@@ -77,13 +77,16 @@ function FreqTable({ rows }: { rows: DeckRow[] }) {
 }
 
 export function Studia({ data, plan, store, onStart }: StudiaProps) {
-  const queue = sessionQueue(plan);
+  const all = sessionItems(plan, "mix");
+  const nRecognize = sessionItems(plan, "recognize").length;
+  const nWrite = sessionItems(plan, "write").length;
+  const queue = all.map((i) => i.word).filter((w, i, a) => a.indexOf(w) === i);
   const hsk = plan.rows.filter((r) => r.deck.kind === "hsk");
   const freq = plan.rows.filter((r) => r.deck.kind === "freq");
   const toneErrors = store.recentToneErrors(Date.now()).length;
   const forgotten = store.oftenForgotten().length;
   const preview = queue.slice(0, 7).map((id) => data.words.get(id)!);
-  const dueNow = plan.dueIds.length;
+  const dueNow = plan.dueCards.length;
   const newNow = plan.newIds.length;
 
   return (
@@ -103,19 +106,25 @@ export function Studia({ data, plan, store, onStart }: StudiaProps) {
           ))}
           {queue.length > preview.length && <span class="coda__altre">…</span>}
         </div>
-        {queue.length > 0 && <span class="nota coda__tempo">circa {estimateMinutes(queue.length)} minuti</span>}
+        {all.length > 0 && <span class="nota coda__tempo">circa {estimateMinutes(all.length)} minuti</span>}
       </section>
 
       <div class="esercizi" role="group" aria-label="Esercizio">
-        <button type="button" class="primario esercizio" disabled={queue.length === 0} onClick={onStart}>
+        <button type="button" class="primario esercizio" disabled={nRecognize === 0} onClick={() => onStart("recognize")}>
           <strong>Riconosci il pinyin</strong>
           <span>carattere, poi suono</span>
         </button>
-        <button type="button" class="esercizio" disabled title="In arrivo">
+        <button
+          type="button"
+          class="esercizio"
+          disabled={nWrite === 0}
+          title={nWrite === 0 ? "Si sblocca dopo il primo ripasso riuscito di una parola" : undefined}
+          onClick={() => onStart("write")}
+        >
           <strong>Scrivi il carattere</strong>
-          <span>suono, carattere</span>
+          <span>suono, poi carattere</span>
         </button>
-        <button type="button" class="esercizio" disabled title="In arrivo">
+        <button type="button" class="esercizio" disabled={all.length === 0} onClick={() => onStart("mix")}>
           <strong>Alterna</strong>
         </button>
       </div>

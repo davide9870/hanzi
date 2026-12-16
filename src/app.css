@@ -661,3 +661,143 @@ button.tondo {
 button.link.esci {
   color: var(--inchiostro);
 }
+
+/* Scrivi il carattere */
+.scrivi {
+  gap: 20px;
+}
+
+.scrivi__intesta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.scrivi__pinyin {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.scrivi__it {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--inchiostro);
+}
+
+.selettore {
+  display: inline-flex;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--bianco);
+  overflow: hidden;
+}
+
+.selettore button {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 7px 16px;
+}
+
+.selettore button + button {
+  border-left: 1px solid var(--bordo);
+}
+
+.selettore .selettore__attivo {
+  background: var(--inchiostro);
+  color: var(--bianco);
+}
+
+.disegna {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.disegna__quadrati {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.disegna__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.disegna__host {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.disegna__host svg {
+  display: block;
+  cursor: crosshair;
+}
+
+.disegna__didascalia {
+  min-height: 20px;
+}
+
+.disegna__fine {
+  margin: 0;
+}
+
+.scelte {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: min(640px, 100%);
+}
+
+.scelta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 8px;
+  background: var(--bianco);
+}
+
+.scelta__tasto {
+  position: absolute;
+  top: 6px;
+  left: 9px;
+  font-size: 12px;
+}
+
+.scelta__parola {
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.risposta input.hanzi {
+  font-size: 30px;
+}
+
+.ordine-tratti {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 10px 0 4px;
+}
+
+.ordine-tratti__quadrati {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .scelte {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
