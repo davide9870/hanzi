@@ -28,3 +28,11 @@ export async function speakChinese(text: string, rate = 1): Promise<void> {
   if (v) u.voice = v;
   s.speak(u);
 }
+
+/** Nome della voce cinese di sistema che useremo, o null se non ce n'è nessuna. */
+export async function chineseVoiceName(): Promise<string | null> {
+  if (!speechAvailable()) return null;
+  const list = await voices();
+  const v = list.find((x) => x.lang.replace("_", "-") === "zh-CN") ?? list.find((x) => x.lang.startsWith("zh"));
+  return v ? v.name : null;
+}

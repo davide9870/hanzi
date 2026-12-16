@@ -48,6 +48,8 @@ export interface ReviewInput {
   pronunciation?: PronunciationResult | null;
   /** Tempo di risposta in ms. */
   ms?: number | null;
+  /** Coppie [tono atteso, tono scritto] delle sillabe giuste (per la matrice dei toni). */
+  tones?: [number, number][] | null;
   /** Ora della risposta (predefinita: adesso). */
   at?: number;
 }
@@ -151,6 +153,7 @@ export class EventStore implements ProgressStore {
       write: input.write ?? null,
       pronunciation: input.pronunciation ?? null,
       ms: input.ms ?? null,
+      ...(input.tones ? { tones: input.tones } : {}),
     }, input.at);
     return this.get(input.word, card)!;
   }
@@ -204,6 +207,12 @@ export class EventStore implements ProgressStore {
 
   eventCount() {
     return this.state.count;
+  }
+
+  /** Tutti gli eventi, in ordine (per statistiche e backup). */
+  async events(): Promise<ProgressEvent[]> {
+    await this.writing;
+    return this.log.all();
   }
 
   async exportBackup(now = Date.now()) {

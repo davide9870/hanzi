@@ -32,3 +32,20 @@ export function loadSimilar(): Promise<Record<string, string[]>> {
   similarCache ??= getJson<Record<string, string[]>>("simili.json").catch(() => ({}));
   return similarCache;
 }
+
+export interface SourceInfo {
+  name: string;
+  license: string;
+  url: string;
+  version?: string;
+  /** Autori da citare (per Tatoeba). */
+  authors?: string[];
+}
+
+let sourcesCache: Promise<SourceInfo[]> | null = null;
+
+/** Fonti dei dati e licenze (pipeline → public/data/sources.json), per la pagina "Fonti e licenze". */
+export function loadSources(): Promise<SourceInfo[]> {
+  sourcesCache ??= getJson<{ sources: SourceInfo[] }>("sources.json").then((d) => d.sources);
+  return sourcesCache;
+}

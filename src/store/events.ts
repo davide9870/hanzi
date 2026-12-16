@@ -48,6 +48,11 @@ export interface ReviewEvent extends Base {
   pronunciation: PronunciationResult | null;
   /** Tempo di risposta in ms (dalla comparsa della carta alla verifica). */
   ms: number | null;
+  /**
+   * Toni per sillaba con la sillaba giusta: coppie [atteso, scritto] (1–5).
+   * Serve alla matrice dei toni confusi. Manca negli eventi più vecchi.
+   */
+  tones?: [number, number][] | null;
 }
 
 /** Correzione della traduzione italiana di una parola. Vale l'ultima. */
@@ -134,6 +139,12 @@ export function invalidReason(x: unknown): string | null {
       if (e.pinyin !== null && !OUTCOMES.has(e.pinyin as string)) return "esito del pinyin non valido";
       if (e.write !== null && !WRITE.has(e.write as string)) return "esito della scrittura non valido";
       if (e.ms !== null && typeof e.ms !== "number") return "tempo non valido";
+      if (e.tones != null) {
+        const ok =
+          Array.isArray(e.tones) &&
+          e.tones.every((p) => Array.isArray(p) && p.length === 2 && p.every((t) => Number.isInteger(t) && t >= 1 && t <= 5));
+        if (!ok) return "toni non validi";
+      }
       return null;
     case "translation":
       if (typeof e.word !== "string" || !e.word) return "parola mancante";

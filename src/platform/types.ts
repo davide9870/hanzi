@@ -8,6 +8,7 @@
  * Anche l'archivio dei progressi passa da qui (`openEventLog`): oggi è
  * IndexedDB (Dexie) sia nel browser sia nell'app per Mac.
  */
+import type { BackupFolder } from "./backupfolder";
 import type { EventLog } from "./eventlog";
 
 export interface Platform {
@@ -37,4 +38,16 @@ export interface Platform {
 
   /** Apre l'archivio degli eventi dei progressi. */
   openEventLog(): Promise<EventLog>;
+
+  /** La cartella dove vanno i backup automatici (quella scelta, o quella di base). */
+  backupFolder(): Promise<BackupFolder>;
+
+  /** Vero se si può scegliere la cartella (sul Mac sì; nel browser no). */
+  readonly canChooseBackupFolder: boolean;
+
+  /** Fa scegliere la cartella dei backup. Restituisce false se l'utente annulla. */
+  chooseBackupFolder(): Promise<boolean>;
+
+  /** Stato del microfono, senza chiedere il permesso: "granted", "denied", "prompt" o "unknown". */
+  microphoneState(): Promise<"granted" | "denied" | "prompt" | "unknown">;
 }
