@@ -57,3 +57,9 @@ src-tauri/     parte nativa di Tauri (finestra, permessi, icona)
 design/        bozze e sorgente dell'icona
 tests/         test dell'interfaccia (Vitest)
 ```
+
+## Dati
+
+I file in `public/data/` (parole, frasi, mazzi, fonti) sono generati dalla pipeline Python in
+`pipeline/`: istruzioni in [`pipeline/README.md`](pipeline/README.md). L'elenco delle fonti e delle
+licenze è in `public/data/sources.json`.
