@@ -113,6 +113,36 @@ for (const [name, makeLog] of backends) {
       expect(again.translations()).toEqual(new Map([["a", "cosa"]]));
     });
 
+    it("il commento è legato alla parola: ultimo vince, vuoto cancella, niente evento se uguale", async () => {
+      const log = makeLog();
+      const s = await EventStore.open(log);
+      expect(s.comment("a")).toBe("");
+      s.setComment("a", "  prima ");
+      s.setComment("a", "prima"); // uguale: nessun evento
+      s.setComment("a", "dopo");
+      s.setComment("b", "altra");
+      s.setComment("b", "");
+      await s.flush();
+      expect((await log.all()).filter((e) => e.type === "comment")).toHaveLength(4);
+      const again = await EventStore.open(log);
+      expect(again.comment("a")).toBe("dopo");
+      expect(again.comment("b")).toBe("");
+      expect(again.commentedWords()).toEqual(["a"]);
+    });
+
+    it("i commenti entrano nel backup e si uniscono (ultimo vince)", async () => {
+      const a = await EventStore.open(makeLog());
+      a.setComment("w", "dal Mac", NOW);
+      await a.flush();
+      const text = await a.exportBackup();
+      const b = await EventStore.open(makeLog());
+      b.setComment("w", "più vecchio", NOW - 5000);
+      b.setComment("w", "più vecchio ancora", NOW - 9000);
+      const r = await b.importBackup(text);
+      expect(r.added).toBe(1);
+      expect(b.comment("w")).toBe("dal Mac");
+    });
+
     it("l'orologio non torna indietro: un evento nel passato va dopo l'ultimo", async () => {
       const log = makeLog();
       const s = await EventStore.open(log);

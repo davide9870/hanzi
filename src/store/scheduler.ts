@@ -17,6 +17,7 @@ import {
   compareEvents,
   DEFAULT_SETTINGS,
   type CardKind,
+  type CommentEvent,
   type CustomWordEvent,
   type DeckEvent,
   type ProgressEvent,
@@ -91,8 +92,10 @@ export interface Snapshot {
   /** Ultimo evento di ogni mazzo e di ogni parola custom (anche cancellati: servono a ordinare gli eventi). */
   decks: [string, DeckEvent][];
   customWords: [string, CustomWordEvent][];
+  /** Ultimo evento commento di ogni parola (anche vuoto: serve a ordinare). */
+  comments: [string, CommentEvent][];
 }
-export const SNAPSHOT_VERSION = 2;
+export const SNAPSHOT_VERSION = 3;
 
 /** Ora in cui comincia la giornata di studio: chi studia a mezzanotte e mezza è ancora in "ieri". */
 export const DAY_START_HOUR = 4;
@@ -170,6 +173,7 @@ export class ProgressState {
   readonly toneErrors = new Map<string, number>();
   private readonly deckLog = new Map<string, DeckEvent>();
   private readonly customWordLog = new Map<string, CustomWordEvent>();
+  private readonly commentLog = new Map<string, CommentEvent>();
   settingsLog: Snapshot["settings"] = {};
   last: { at: number; id: string } | null = null;
   upto = "";
@@ -196,6 +200,7 @@ export class ProgressState {
     for (const [w, t] of snap.toneErrors) s.toneErrors.set(w, t);
     for (const [k, e] of snap.decks) s.deckLog.set(k, e);
     for (const [k, e] of snap.customWords) s.customWordLog.set(k, e);
+    for (const [k, e] of snap.comments ?? []) s.commentLog.set(k, e);
     s.settingsLog = { ...snap.settings };
     s.last = snap.last;
     s.upto = snap.upto;
@@ -216,6 +221,7 @@ export class ProgressState {
       toneErrors: [...this.toneErrors],
       decks: [...this.deckLog],
       customWords: [...this.customWordLog],
+      comments: [...this.commentLog],
     };
   }
 
@@ -225,6 +231,16 @@ export class ProgressState {
       .filter((e) => !e.deleted)
       .map((e) => ({ id: e.deck, name: e.name, words: e.words }))
       .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  }
+
+  /** Commento personale di una parola ("" se non c'è). */
+  comment(word: string): string {
+    return this.commentLog.get(word)?.text ?? "";
+  }
+
+  /** Parole che hanno un commento. */
+  get commentedWords(): string[] {
+    return [...this.commentLog].filter(([, e]) => e.text !== "").map(([w]) => w);
   }
 
   /** Parole inserite a mano (non cancellate). */
@@ -260,6 +276,9 @@ export class ProgressState {
         return;
       case "translation":
         this.translations.set(e.word, { it: e.it, at: e.at, id: e.id });
+        return;
+      case "comment":
+        this.commentLog.set(e.word, e);
         return;
       case "deck":
         this.deckLog.set(e.deck, e);

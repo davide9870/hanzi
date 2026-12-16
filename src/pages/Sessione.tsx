@@ -19,7 +19,7 @@ import {
 } from "../lib/pinyin";
 import { platform } from "../platform";
 import { formatInterval, type CardKind, type ProgressStore } from "../store/progress";
-import type { WriteOutcome } from "../store/events";
+import { MAX_COMMENT, type WriteOutcome } from "../store/events";
 import { StrokeOrder } from "../components/Tratti";
 import { suggestWriteGrade } from "../lib/scrivi";
 import { loadAutoAudio } from "../lib/prefs";
@@ -297,6 +297,8 @@ function Retro({
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
+      // Mentre scrivi il commento, i tasti non danno il voto.
+      if ((e.target as HTMLElement | null)?.closest?.("textarea, input")) return;
       if (e.key >= "1" && e.key <= "4") onGrade(Number(e.key) as Grade);
       else if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -391,6 +393,8 @@ function Retro({
         </section>
 
         <div class="colonna-destra">
+          <Commento word={word.id} store={store} />
+
           <section>
             <h2 class="titolo-riga">
               Pronuncia
@@ -453,6 +457,39 @@ function Retro({
         ))}
       </footer>
     </>
+  );
+}
+
+/** Commento personale sulla parola: si salva quando si esce dal campo; vuoto = cancellato. */
+function Commento({ word, store }: { word: string; store: ProgressStore }) {
+  const [text, setText] = useState(() => store.comment(word));
+  const [saved, setSaved] = useState(false);
+  const save = () => {
+    store.setComment(word, text);
+    const t = store.comment(word);
+    setText(t);
+    setSaved(true);
+  };
+  return (
+    <section class="commento">
+      <h2 class="titolo-riga">
+        Il mio commento
+        {saved && <span class="nota piccola" role="status">Salvato</span>}
+      </h2>
+      <textarea
+        value={text}
+        rows={3}
+        maxLength={MAX_COMMENT}
+        placeholder="Un trucco per ricordarla, un esempio tuo… (vale in tutti i mazzi)"
+        aria-label="Il mio commento su questa parola"
+        onKeyDown={(e) => e.stopPropagation()}
+        onInput={(e) => {
+          setText((e.currentTarget as HTMLTextAreaElement).value);
+          setSaved(false);
+        }}
+        onBlur={save}
+      />
+    </section>
   );
 }
 

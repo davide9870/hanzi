@@ -52,6 +52,13 @@ describe("validazione", () => {
     ).toBeNull();
     expect(invalidReason({ id: uuidv7(), device: "d", at: 1, type: "setting", key: "retention", value: 0.85 })).toBeNull();
   });
+  it("valida i commenti", () => {
+    const c = (o: object) => ({ id: uuidv7(), device: "d", at: 1, type: "comment", word: "w1", text: "ciao", ...o });
+    expect(invalidReason(c({}))).toBeNull();
+    expect(invalidReason(c({ text: "" }))).toBeNull();
+    expect(invalidReason(c({ text: 5 }))).toBe("commento non valido");
+    expect(invalidReason(c({ word: "" }))).toBe("parola mancante");
+  });
   it("rifiuta eventi rovinati", () => {
     expect(invalidReason(null)).toBe("non è un oggetto");
     expect(invalidReason(review({ id: "123" }))).toBe("id non valido");
