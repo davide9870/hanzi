@@ -20,6 +20,7 @@ import { formatInterval, type CardKind, type ProgressStore } from "../store/prog
 import type { WriteOutcome } from "../store/events";
 import { StrokeOrder } from "../components/Tratti";
 import { suggestWriteGrade } from "../lib/scrivi";
+import { loadAutoAudio } from "../lib/prefs";
 import { ScriviFronte, type WriteAnswer } from "./ScriviFronte";
 
 interface Props {
@@ -289,8 +290,8 @@ function Retro({
   const [showStrokes, setShowStrokes] = useState(false);
 
   useEffect(() => {
-    // Si ascolta la parola appena girata la carta (se c'è una voce).
-    if (platform.canSpeak) void platform.speak(word.simp);
+    // Se l'audio automatico è acceso (Dati > Voce), si ascolta la parola appena girata la carta.
+    if (loadAutoAudio() && platform.canSpeak) void platform.speak(word.simp);
   }, [word]);
 
   useEffect(() => {

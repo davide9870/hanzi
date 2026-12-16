@@ -39,3 +39,22 @@ export function saveAutoBackup(on: boolean): void {
     /* non è grave */
   }
 }
+
+const AUTO_AUDIO_KEY = "hanzi.audio.automatico";
+
+/** L'audio parte da solo quando si gira la carta? Di base no. Preferenza di questo dispositivo, non entra nei backup. */
+export function loadAutoAudio(): boolean {
+  try {
+    return globalThis.localStorage?.getItem(AUTO_AUDIO_KEY) === "si";
+  } catch {
+    return false;
+  }
+}
+
+export function saveAutoAudio(on: boolean): void {
+  try {
+    globalThis.localStorage?.setItem(AUTO_AUDIO_KEY, on ? "si" : "no");
+  } catch {
+    /* non è grave */
+  }
+}

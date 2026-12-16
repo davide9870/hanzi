@@ -1,6 +1,6 @@
 /** Dati e sincronizzazione: progressi, backup, studio, telefono, voce e microfono, fonti. */
 import { useEffect, useState } from "preact/hooks";
-import { saveAutoBackup } from "../lib/prefs";
+import { loadAutoAudio, saveAutoAudio, saveAutoBackup } from "../lib/prefs";
 import { platform } from "../platform";
 import { chineseVoiceName } from "../platform/speech";
 import { BackupError, backupFileName } from "../store/backup";
@@ -40,6 +40,7 @@ export function Dati({ store, backup, onBackup, onChange }: DatiProps) {
   const [voice, setVoice] = useState<string | null | undefined>(undefined);
   const [mic, setMic] = useState<keyof typeof MIC_TEXT>("unknown");
   const [busy, setBusy] = useState(false);
+  const [autoAudio, setAutoAudio] = useState(loadAutoAudio);
 
   useEffect(() => {
     let live = true;
@@ -232,6 +233,21 @@ export function Dati({ store, backup, onBackup, onChange }: DatiProps) {
           <dt>Microfono</dt>
           <dd>{MIC_TEXT[mic]}</dd>
         </dl>
+        <label class="riga-interruttore">
+          <span class="interruttore">
+            <input
+              type="checkbox"
+              checked={autoAudio}
+              onChange={(e) => {
+                const on = (e.currentTarget as HTMLInputElement).checked;
+                saveAutoAudio(on);
+                setAutoAudio(on);
+              }}
+            />
+            <span aria-hidden="true" />
+          </span>
+          Ascolta la parola da solo quando giri la carta
+        </label>
         <div class="azioni-dati">
           <button type="button" disabled title="Arriva con la pronuncia (fase 4)">
             Rifai la taratura
