@@ -985,3 +985,12 @@ button.pericolo { color: var(--sillaba-sbagliata-testo); border-color: var(--sil
 .giorno-futuro { background: transparent; border: 1px dashed var(--linea); color: var(--grigio); }
 .giorno--fuori { opacity: 0.35; }
 .giorno--oggi { outline: 2px solid var(--cobalto); outline-offset: 1px; font-weight: 700; }
+
+.colonne--pari {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+.colonne--pari th[scope="row"] { white-space: nowrap; }
+.colonne--pari .barra-cella { width: 40px; }
+.colonne--pari td { padding-left: 6px; padding-right: 6px; }

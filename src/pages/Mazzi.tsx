@@ -137,8 +137,10 @@ export function Mazzi({ data, rows, store, onChange, onCustomChange, header }: M
         Le parole dei mazzi attivi entrano nella coda di oggi. Il progresso è della parola, non del mazzo: una parola che sta
         in più mazzi si studia una volta sola. HSK 7, 8 e 9 sono un'unica lista ufficiale, divisa in tre parti per frequenza. Al giorno entrano al massimo {store.settings.newPerDay} parole nuove.
       </p>
-      {group("hsk", "HSK 3.0", "lista 2026, parole nuove per livello")}
-      {group("freq", "Per frequenza", "da wordfreq, 500 parole per mazzo")}
+      <div class="colonne colonne--pari">
+        {group("hsk", "HSK 3.0", "lista 2026, parole nuove per livello")}
+        {group("freq", "Per frequenza", "da wordfreq, 500 parole per mazzo")}
+      </div>
       <section>
         <h2 class="titolo-riga">
           I miei mazzi <span class="nota">parole scelte o scritte da te</span>
